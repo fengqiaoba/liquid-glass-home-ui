@@ -1,0 +1,2554 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liquid Glass Home UI - Apple iOS 26 Smart Home Design System & 64 SF-Style Icons</title>
+  <style>
+/* ==========================================================================
+   Liquid Glass Home UI — Apple iOS 26 Design Tokens (Light & Dark Modes)
+   Zero External Dependencies | Space-Toggle Single-Source CSS Custom Properties
+   MIT License (c) 2026 fengqiaoba
+   ========================================================================== */
+
+:root {
+  /* Theme Mode Space-Toggle Flags (Light default) */
+  --l: initial;
+  --d: ;
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+
+  /* Safe Areas */
+  --safe-top: max(env(safe-area-inset-top, 0px), 16px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* Z-Index Elevation Hierarchy */
+  --z-ambient: 0;
+  --z-base: 1;
+  --z-tabbar: 30;
+  --z-subpage: 44;
+  --z-backdrop: 52;
+  --z-sheet: 60;
+  --z-modal: 70;
+  --z-toast: 75;
+
+  /* Radii Scale */
+  --radius-xs: 10px;
+  --radius-sm: 14px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-duo-sheet: 30px;
+  --radius-pill: 999px;
+
+  /* Motion Curves & Durations (iOS 26 Spring & Cross-Slide) */
+  --ease-ios-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-ios-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-press: 140ms;
+  --dur-cross-slide: 260ms;
+  --dur-sheet-in: 340ms;
+  --dur-sheet-out: 260ms;
+  --dur-collapsible: 260ms;
+  --dur-dock-lens: 260ms;
+
+  /* Frosted Liquid Glass Backdrop Filters */
+  --lg-blur: blur(24px) saturate(185%);
+  --lg-blur-heavy: blur(32px) saturate(195%);
+
+  /* Background Canvas & Ambient Stage */
+  --stage-bg:
+    var(--l, radial-gradient(60% 50% at 22% 10%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 65%), radial-gradient(55% 48% at 82% 85%, rgba(203, 213, 225, 0.45) 0%, rgba(203, 213, 225, 0) 65%), linear-gradient(165deg, #E7EBF1 0%, #EFF1F5 50%, #E4E7EE 100%))
+    var(--d, radial-gradient(65% 50% at 24% 8%, rgba(148, 163, 184, 0.14) 0%, rgba(148, 163, 184, 0) 60%), linear-gradient(165deg, #090B0F 0%, #10131A 52%, #090B0F 100%));
+  --canvas-bg:
+    var(--l, radial-gradient(85% 45% at 86% 2%, rgba(255, 240, 218, 0.40) 0%, rgba(255, 240, 218, 0) 62%), radial-gradient(80% 52% at 12% 16%, rgba(214, 226, 242, 0.50) 0%, rgba(214, 226, 242, 0) 64%), radial-gradient(90% 50% at 50% 96%, rgba(220, 226, 236, 0.48) 0%, rgba(220, 226, 236, 0) 65%), linear-gradient(180deg, #E6EBF2 0%, #ECEFF4 46%, #E7EAEF 100%))
+    var(--d, radial-gradient(85% 44% at 82% 2%, rgba(212, 168, 120, 0.10) 0%, rgba(212, 168, 120, 0) 60%), radial-gradient(80% 50% at 14% 18%, rgba(120, 148, 196, 0.12) 0%, rgba(120, 148, 196, 0) 62%), linear-gradient(180deg, #0D1017 0%, #11151E 48%, #0B0D13 100%));
+
+  /* Optically Neutral Liquid Glass Surfaces */
+  --lg-surface:
+    var(--l, linear-gradient(155deg, rgba(255, 255, 255, 0.66) 0%, rgba(255, 255, 255, 0.36) 54%, rgba(255, 255, 255, 0.52) 100%))
+    var(--d, linear-gradient(155deg, rgba(255, 255, 255, 0.105) 0%, rgba(255, 255, 255, 0.045) 55%, rgba(255, 255, 255, 0.075) 100%));
+  --lg-surface-strong:
+    var(--l, linear-gradient(155deg, rgba(255, 255, 255, 0.80) 0%, rgba(255, 255, 255, 0.54) 55%, rgba(255, 255, 255, 0.72) 100%))
+    var(--d, linear-gradient(155deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.075) 55%, rgba(255, 255, 255, 0.11) 100%));
+  --lg-pill:
+    var(--l, linear-gradient(155deg, rgba(255, 255, 255, 0.70) 0%, rgba(255, 255, 255, 0.42) 100%))
+    var(--d, linear-gradient(155deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.05) 100%));
+  --lg-pill-active:
+    var(--l, linear-gradient(160deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 253, 0.88) 100%))
+    var(--d, linear-gradient(160deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.13) 100%));
+  --lg-tabbar:
+    var(--l, linear-gradient(180deg, rgba(255, 255, 255, 0.68) 0%, rgba(248, 250, 254, 0.50) 100%))
+    var(--d, linear-gradient(180deg, rgba(32, 36, 46, 0.72) 0%, rgba(20, 23, 30, 0.64) 100%));
+  --lg-lens:
+    var(--l, linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 244, 250, 0.76) 100%))
+    var(--d, linear-gradient(165deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.11) 100%));
+  --lg-sheet:
+    var(--l, linear-gradient(180deg, rgba(250, 251, 253, 0.92) 0%, rgba(244, 246, 250, 0.88) 100%))
+    var(--d, linear-gradient(180deg, rgba(24, 27, 35, 0.94) 0%, rgba(17, 20, 26, 0.92) 100%));
+
+  /* Specular Borders & Dual-Rim Bevel Shadows */
+  --lg-border: var(--l, rgba(255, 255, 255, 0.82)) var(--d, rgba(255, 255, 255, 0.16));
+  --lg-border-subtle: var(--l, rgba(15, 23, 42, 0.06)) var(--d, rgba(255, 255, 255, 0.09));
+  --lg-shadow:
+    var(--l, inset 0 1px 0 rgba(255, 255, 255, 0.98), inset 0.5px 0 0 rgba(255, 255, 255, 0.70), inset 0 -1px 1px rgba(15, 23, 42, 0.05), 0 4px 16px rgba(15, 23, 42, 0.055), 0 1px 2px rgba(15, 23, 42, 0.04))
+    var(--d, inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0.5px 0 0 rgba(255, 255, 255, 0.10), inset 0 -1px 1px rgba(0, 0, 0, 0.36), 0 8px 24px rgba(0, 0, 0, 0.34));
+  --lg-shadow-active:
+    var(--l, inset 0 1px 0 #FFFFFF, inset 0 -1px 1px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.075), 0 1px 3px rgba(15, 23, 42, 0.04))
+    var(--d, inset 0 1px 0 rgba(255, 255, 255, 0.30), inset 0 -1px 1px rgba(0, 0, 0, 0.32), 0 10px 28px rgba(0, 0, 0, 0.42));
+  --lg-shadow-tab:
+    var(--l, inset 0 1.5px 0 rgba(255, 255, 255, 0.98), inset 0 -1px 1.5px rgba(15, 23, 42, 0.07), 0 12px 32px rgba(15, 23, 42, 0.13), 0 2px 6px rgba(15, 23, 42, 0.06))
+    var(--d, inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 1.5px rgba(0, 0, 0, 0.45), 0 14px 36px rgba(0, 0, 0, 0.52));
+  --lg-lens-shadow:
+    var(--l, inset 0 1px 0 #FFFFFF, inset 0 -0.5px 1px rgba(15, 23, 42, 0.06), 0 2px 8px rgba(15, 23, 42, 0.09))
+    var(--d, inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 3px 12px rgba(0, 0, 0, 0.30));
+  --calm-shadow:
+    var(--l, inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 2px 10px rgba(15, 23, 42, 0.045), 0 1px 2px rgba(15, 23, 42, 0.03))
+    var(--d, inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 4px 14px rgba(0, 0, 0, 0.26));
+  --collapsible-shadow:
+    var(--l, inset 0 1px 0 rgba(255, 255, 255, 0.55))
+    var(--d, inset 0 1px 0 rgba(255, 255, 255, 0.08));
+
+  /* Ink & Neutral Control Surfaces */
+  --ink-primary: var(--l, #111622) var(--d, #F5F7FA);
+  --ink-secondary: var(--l, #475266) var(--d, #B0B8C8);
+  --ink-tertiary: var(--l, #647086) var(--d, #848EA2);
+  --divider: var(--l, rgba(15, 23, 42, 0.08)) var(--d, rgba(255, 255, 255, 0.09));
+  --control-track: var(--l, rgba(15, 23, 42, 0.065)) var(--d, rgba(255, 255, 255, 0.085));
+  --icon-well-off: var(--l, rgba(15, 23, 42, 0.068)) var(--d, rgba(255, 255, 255, 0.09));
+  --icon-ink-off: var(--l, #4E5A6E) var(--d, #B4BCCB);
+
+  /* Semantic Accents (Smart Home Climate, Lighting, Air, Energy & Safety) */
+  --accent-blue: var(--l, #007AFF) var(--d, #3898FF);
+  --accent-amber: var(--l, #DF8800) var(--d, #FBBF24);
+  --accent-amber-soft: var(--l, rgba(245, 158, 11, 0.15)) var(--d, rgba(251, 191, 36, 0.20));
+  --accent-cool: var(--l, #0284C7) var(--d, #38BDF8);
+  --accent-cool-soft: var(--l, rgba(14, 165, 233, 0.14)) var(--d, rgba(56, 189, 248, 0.19));
+  --accent-heat: var(--l, #E25312) var(--d, #FB923C);
+  --accent-heat-soft: var(--l, rgba(249, 115, 22, 0.14)) var(--d, rgba(251, 146, 60, 0.19));
+  --accent-sleep: var(--l, #5856D6) var(--d, #A5B4FC);
+  --accent-sleep-soft: var(--l, rgba(88, 86, 214, 0.13)) var(--d, rgba(129, 140, 248, 0.19));
+  --accent-teal: var(--l, #0D9488) var(--d, #2DD4BF);
+  --accent-teal-soft: var(--l, rgba(20, 184, 166, 0.14)) var(--d, rgba(45, 212, 191, 0.18));
+  --accent-green: var(--l, #169040) var(--d, #4ADE80);
+  --accent-green-soft: var(--l, rgba(22, 144, 64, 0.13)) var(--d, rgba(74, 222, 128, 0.17));
+  --accent-red: var(--l, #D92D20) var(--d, #FCA5A5);
+  --accent-red-soft: var(--l, rgba(217, 45, 32, 0.13)) var(--d, rgba(248, 113, 113, 0.22));
+  --dry-ink: var(--l, #0891B2) var(--d, #22D3EE);
+
+  /* Active Device Tile Semantic Glass Tints */
+  --tile-light-on-bg:
+    var(--l, linear-gradient(155deg, rgba(255, 254, 249, 0.90) 0%, rgba(255, 247, 226, 0.78) 100%))
+    var(--d, linear-gradient(155deg, rgba(251, 191, 36, 0.16) 0%, rgba(255, 255, 255, 0.07) 100%));
+  --tile-light-warm-bg:
+    var(--l, linear-gradient(155deg, rgba(255, 251, 241, 0.90) 0%, rgba(255, 238, 204, 0.78) 100%))
+    var(--d, linear-gradient(155deg, rgba(249, 150, 36, 0.20) 0%, rgba(255, 255, 255, 0.07) 100%));
+  --tile-cool-on-bg:
+    var(--l, linear-gradient(155deg, rgba(250, 253, 255, 0.90) 0%, rgba(235, 246, 255, 0.78) 100%))
+    var(--d, linear-gradient(155deg, rgba(56, 189, 248, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%));
+  --tile-heat-on-bg:
+    var(--l, linear-gradient(155deg, rgba(255, 252, 248, 0.90) 0%, rgba(255, 241, 228, 0.80) 100%))
+    var(--d, linear-gradient(155deg, rgba(251, 146, 60, 0.18) 0%, rgba(255, 255, 255, 0.06) 100%));
+  --tile-sleep-on-bg:
+    var(--l, linear-gradient(155deg, rgba(251, 251, 255, 0.90) 0%, rgba(240, 241, 255, 0.78) 100%))
+    var(--d, linear-gradient(155deg, rgba(129, 140, 248, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%));
+  --tile-teal-on-bg:
+    var(--l, linear-gradient(155deg, rgba(250, 254, 253, 0.90) 0%, rgba(235, 250, 247, 0.76) 100%))
+    var(--d, linear-gradient(155deg, rgba(45, 212, 191, 0.14) 0%, rgba(255, 255, 255, 0.06) 100%));
+  --tile-alert-bg:
+    var(--l, linear-gradient(155deg, rgba(255, 247, 247, 0.94) 0%, rgba(254, 232, 232, 0.84) 100%))
+    var(--d, linear-gradient(155deg, rgba(239, 68, 68, 0.26) 0%, rgba(185, 28, 28, 0.16) 100%));
+
+  /* Controls & Feedback Surfaces */
+  --switch-off: var(--l, rgba(118, 128, 144, 0.28)) var(--d, rgba(255, 255, 255, 0.18));
+  --switch-on: var(--l, #34C759) var(--d, #30D158);
+  --backdrop-scrim: var(--l, rgba(15, 23, 42, 0.26)) var(--d, rgba(0, 0, 0, 0.56));
+  --toast-bg: var(--l, rgba(22, 26, 34, 0.88)) var(--d, rgba(244, 246, 250, 0.94));
+  --toast-ink: var(--l, #F8FAFC) var(--d, #111622);
+  --stepper-bg: var(--l, rgba(15, 23, 42, 0.058)) var(--d, rgba(255, 255, 255, 0.10));
+  --stepper-border: var(--l, rgba(255, 255, 255, 0.72)) var(--d, rgba(255, 255, 255, 0.14));
+  --stepper-shadow: var(--l, inset 0 1px 2px rgba(15, 23, 42, 0.055)) var(--d, inset 0 1px 2px rgba(0, 0, 0, 0.28));
+  --step-btn-bg:
+    var(--l, linear-gradient(160deg, rgba(255, 255, 255, 0.98) 0%, rgba(246, 249, 253, 0.92) 100%))
+    var(--d, linear-gradient(160deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.13) 100%));
+  --step-btn-ink: var(--l, #111622) var(--d, #F8FAFC);
+  --step-btn-shadow:
+    var(--l, inset 0 1px 0 #FFFFFF, 0 1.5px 4px rgba(15, 23, 42, 0.12), 0 0.5px 1px rgba(15, 23, 42, 0.08))
+    var(--d, inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 2px 5px rgba(0, 0, 0, 0.34));
+  --curtain-ring-ink: var(--l, #0EA5E9) var(--d, #38BDF8);
+  --curtain-ring-full-ink: var(--l, #0284C7) var(--d, #38BDF8);
+  --curtain-partial-bg: var(--l, rgba(14, 165, 233, 0.13)) var(--d, rgba(56, 189, 248, 0.15));
+  --curtain-full-bg:
+    var(--l, linear-gradient(155deg, rgba(14, 165, 233, 0.22), rgba(2, 132, 199, 0.14)))
+    var(--d, linear-gradient(155deg, rgba(56, 189, 248, 0.24), rgba(2, 132, 199, 0.16)));
+  --curtain-full-shadow:
+    var(--l, inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 0 11px rgba(14, 165, 233, 0.34))
+    var(--d, inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 0 12px rgba(56, 189, 248, 0.38));
+
+  /* Foldable Dual-Screen (iPhone Duo) Layout Tokens */
+  --duo-width: 792px;
+  --duo-height: 860px;
+  --duo-pad-x: 18px;
+  --duo-hinge-gap: 28px;
+  --duo-dock-max-w: 420px;
+  --duo-sheet-max-w: 460px;
+  --duo-subpage-max-w: 560px;
+  --duo-crease-gradient:
+    var(--l, linear-gradient(90deg, rgba(15, 23, 42, 0) 0%, rgba(15, 23, 42, 0.022) 34%, rgba(15, 23, 42, 0.062) 48.2%, rgba(255, 255, 255, 0.56) 50%, rgba(15, 23, 42, 0.048) 51.8%, rgba(15, 23, 42, 0.018) 66%, rgba(15, 23, 42, 0) 100%))
+    var(--d, linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.14) 34%, rgba(0, 0, 0, 0.32) 48.2%, rgba(255, 255, 255, 0.11) 50%, rgba(0, 0, 0, 0.24) 51.8%, rgba(0, 0, 0, 0.10) 66%, rgba(0, 0, 0, 0) 100%));
+  --duo-sheet-shadow:
+    var(--l, inset 0 1px 0 rgba(255, 255, 255, 0.88), inset 0 -1px 1px rgba(15, 23, 42, 0.06), 0 28px 76px rgba(15, 23, 42, 0.24), 0 8px 24px rgba(15, 23, 42, 0.12))
+    var(--d, inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 1px rgba(0, 0, 0, 0.45), 0 32px 88px rgba(0, 0, 0, 0.62), 0 10px 28px rgba(0, 0, 0, 0.40));
+  --duo-dock-shadow:
+    var(--l, inset 0 1.5px 0 rgba(255, 255, 255, 0.98), inset 0 -1px 1.5px rgba(15, 23, 42, 0.07), 0 16px 40px rgba(15, 23, 42, 0.16), 0 4px 12px rgba(15, 23, 42, 0.08))
+    var(--d, inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 1.5px rgba(0, 0, 0, 0.48), 0 18px 44px rgba(0, 0, 0, 0.56), 0 4px 12px rgba(0, 0, 0, 0.36));
+}
+
+:root[data-theme="dark"] {
+  --l: ;
+  --d: initial;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --l: ;
+    --d: initial;
+  }
+}
+
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: var(--font-sans);
+      color: var(--ink-primary);
+      background: var(--canvas-bg);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      font-feature-settings: "tnum" 1;
+      font-variant-numeric: tabular-nums;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--canvas-bg);
+      color: var(--ink-primary);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      border: none;
+      background: none;
+      cursor: pointer;
+      padding: 0;
+      margin: 0;
+      user-select: none;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    [role="slider"]:focus-visible {
+      outline: 2px solid var(--accent-blue);
+      outline-offset: 2px;
+    }
+
+    /* Ambient Mesh Layer */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .ambient-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.7;
+    }
+    .ambient-orb.o1 {
+      width: 520px;
+      height: 440px;
+      top: -140px;
+      right: -80px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.24), transparent 70%);
+    }
+    .ambient-orb.o2 {
+      width: 480px;
+      height: 460px;
+      top: 320px;
+      left: -140px;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.18), transparent 70%);
+    }
+    .ambient-orb.o3 {
+      width: 540px;
+      height: 480px;
+      bottom: -160px;
+      right: 12%;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.16), transparent 70%);
+    }
+
+    /* Sticky Top Glass Navbar */
+    .topbar-wrap {
+      position: sticky;
+      top: 12px;
+      z-index: 40;
+      padding: 0 16px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px 8px 16px;
+      border-radius: 999px;
+      background: var(--lg-tabbar);
+      border: 1px solid var(--lg-border);
+      box-shadow: var(--lg-shadow-tab);
+      backdrop-filter: var(--lg-blur-heavy);
+      -webkit-backdrop-filter: var(--lg-blur-heavy);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+      color: var(--ink-primary);
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 11px;
+      background: linear-gradient(155deg, #0EA5E9, #007AFF);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 4px 12px rgba(0, 122, 255, 0.28);
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-size: 14.5px;
+      font-weight: 720;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-link {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 620;
+      color: var(--ink-secondary);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      transition: background 160ms ease, color 160ms ease;
+    }
+    .nav-link:hover {
+      background: var(--control-track);
+      color: var(--ink-primary);
+    }
+    .theme-seg {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--control-track);
+      border: 1px solid var(--lg-border-subtle);
+      flex-shrink: 0;
+    }
+    .theme-btn {
+      height: 28px;
+      padding: 0 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 620;
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      transition: background 180ms ease, color 180ms ease, box-shadow 180ms ease;
+    }
+    .theme-btn.active {
+      background: var(--lg-pill-active);
+      color: var(--ink-primary);
+      font-weight: 700;
+      box-shadow: var(--lg-lens-shadow);
+    }
+
+    /* Main Page Shell */
+    .page-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 20px 88px;
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+    }
+
+    /* Shared Glass Surface Classes */
+    .glass-panel {
+      border-radius: 24px;
+      background: var(--lg-surface);
+      border: 1px solid var(--lg-border);
+      box-shadow: var(--lg-shadow);
+      backdrop-filter: var(--lg-blur);
+      -webkit-backdrop-filter: var(--lg-blur);
+    }
+    .glass-card {
+      border-radius: 20px;
+      background: var(--lg-surface);
+      border: 1px solid var(--lg-border);
+      box-shadow: var(--lg-shadow);
+      backdrop-filter: var(--lg-blur);
+      -webkit-backdrop-filter: var(--lg-blur);
+      transition: transform 160ms var(--ease-ios-spring), background 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+    .glass-card.on-cool { background: var(--tile-cool-on-bg); box-shadow: var(--lg-shadow-active); }
+    .glass-card.on-light { background: var(--tile-light-on-bg); box-shadow: var(--lg-shadow-active); }
+    .glass-card.on-heat { background: var(--tile-heat-on-bg); box-shadow: var(--lg-shadow-active); }
+    .glass-card.on-teal { background: var(--tile-teal-on-bg); box-shadow: var(--lg-shadow-active); }
+    .glass-card.on-sleep { background: var(--tile-sleep-on-bg); box-shadow: var(--lg-shadow-active); }
+
+    .svg-icon {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+    .svg-icon.sm { width: 15px; height: 15px; }
+    .svg-icon.xs { width: 13px; height: 13px; }
+    .svg-icon.lg { width: 24px; height: 24px; }
+    .svg-icon.xl { width: 28px; height: 28px; }
+
+    /* Hero Section */
+    .hero {
+      padding: 36px 32px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr);
+      gap: 28px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      height: 28px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--accent-cool-soft);
+      color: var(--accent-cool);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      margin-bottom: 16px;
+    }
+    .hero-title {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.12;
+      font-weight: 760;
+      letter-spacing: -0.03em;
+      color: var(--ink-primary);
+    }
+    .hero-desc {
+      margin: 14px 0 0;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--ink-secondary);
+      max-width: 580px;
+    }
+    .hero-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+    }
+    .metric-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: var(--lg-surface-strong);
+      border: 1px solid var(--lg-border);
+      box-shadow: var(--calm-shadow);
+      font-size: 12.5px;
+      font-weight: 650;
+      color: var(--ink-primary);
+    }
+    .metric-num {
+      color: var(--accent-blue);
+      font-weight: 760;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+    }
+    .cta-primary {
+      height: 44px;
+      padding: 0 20px;
+      border-radius: 999px;
+      background: linear-gradient(155deg, #0EA5E9, #007AFF);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 8px 22px rgba(0, 122, 255, 0.28);
+      transition: transform 140ms ease;
+    }
+    .cta-primary:active { transform: scale(0.96); }
+    .cta-secondary {
+      height: 44px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background: var(--lg-pill-active);
+      border: 1px solid var(--lg-border);
+      box-shadow: var(--lg-lens-shadow);
+      color: var(--ink-primary);
+      font-size: 14px;
+      font-weight: 650;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: transform 140ms ease;
+    }
+    .cta-secondary:active { transform: scale(0.96); }
+
+    /* Hero Preview Deck */
+    .hero-deck {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .hero-tile {
+      padding: 15px;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 112px;
+    }
+    .hero-tile-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .icon-disc {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--icon-well-off);
+      color: var(--icon-ink-off);
+      box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.42);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .icon-disc.sm { width: 34px; height: 34px; }
+    .icon-disc.cool { background: linear-gradient(155deg, #0EA5E9, #007AFF); color: #FFFFFF; }
+    .icon-disc.amber { background: linear-gradient(155deg, #F5A623, #D98200); color: #FFFFFF; }
+    .icon-disc.heat { background: linear-gradient(155deg, #F97316, #DC480C); color: #FFFFFF; }
+    .icon-disc.teal { background: linear-gradient(155deg, #14B8A6, #0D9488); color: #FFFFFF; }
+    .icon-disc.sleep { background: linear-gradient(155deg, #6366F1, #4F46E5); color: #FFFFFF; }
+    .hero-tile-val {
+      font-size: 20px;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+      color: var(--ink-primary);
+    }
+    .hero-tile-name {
+      font-size: 13.5px;
+      font-weight: 680;
+      color: var(--ink-primary);
+    }
+    .hero-tile-sub {
+      font-size: 12px;
+      font-weight: 560;
+      color: var(--ink-secondary);
+      margin-top: 2px;
+    }
+
+    /* Section Header */
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .sec-kicker {
+      font-size: 11.5px;
+      font-weight: 720;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-blue);
+      margin-bottom: 6px;
+    }
+    .sec-title {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.2;
+      font-weight: 750;
+      letter-spacing: -0.025em;
+      color: var(--ink-primary);
+    }
+    .sec-sub {
+      margin: 6px 0 0;
+      font-size: 13.5px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    /* Principles Grid */
+    .principles-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .principle-card {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .principle-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+    .principle-text {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-secondary);
+    }
+    .code-tag {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 7px;
+      background: var(--control-track);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-primary);
+    }
+
+    /* Tokens Showcase */
+    .tokens-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .token-group-title {
+      margin: 0 0 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+    }
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .swatch-btn {
+      padding: 12px;
+      border-radius: 18px;
+      background: var(--lg-surface);
+      border: 1px solid var(--lg-border);
+      box-shadow: var(--calm-shadow);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 140ms ease, box-shadow 160ms ease, border-color 160ms ease;
+    }
+    .swatch-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--lg-shadow-active);
+      border-color: var(--accent-blue);
+    }
+    .swatch-btn:active { transform: scale(0.97); }
+    .swatch-chip {
+      height: 54px;
+      border-radius: 13px;
+      border: 1px solid var(--lg-border);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding: 6px 8px;
+    }
+    .swatch-chip.glass-demo {
+      background-image:
+        radial-gradient(circle at 20% 30%, rgba(14, 165, 233, 0.36), transparent 55%),
+        radial-gradient(circle at 82% 72%, rgba(245, 158, 11, 0.34), transparent 55%);
+    }
+    .swatch-glass-overlay {
+      position: absolute;
+      inset: 6px;
+      border-radius: 9px;
+      border: 1px solid var(--lg-border);
+      backdrop-filter: var(--lg-blur);
+      -webkit-backdrop-filter: var(--lg-blur);
+    }
+    .swatch-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+    .swatch-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+    .swatch-var {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      color: var(--ink-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .swatch-val {
+      font-size: 11px;
+      color: var(--ink-tertiary);
+    }
+
+    .scale-duo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .scale-card {
+      padding: 18px;
+    }
+    .radii-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .radius-sample {
+      padding: 12px 10px;
+      background: var(--lg-surface-strong);
+      border: 1.5px solid var(--lg-border);
+      box-shadow: var(--calm-shadow);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: transform 140ms ease, border-color 140ms ease;
+    }
+    .radius-sample:hover { border-color: var(--accent-blue); transform: translateY(-1px); }
+    .z-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 12px;
+    }
+    .z-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: var(--lg-surface-strong);
+      border: 1px solid var(--lg-border-subtle);
+      font-size: 12.5px;
+      transition: border-color 140ms ease;
+    }
+    .z-row:hover { border-color: var(--accent-blue); }
+    .z-badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-cool-soft);
+      color: var(--accent-cool);
+      font-weight: 700;
+      font-size: 11.5px;
+    }
+
+    /* 64 Icons Browser */
+    .featured-strip {
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      background: var(--tile-cool-on-bg);
+    }
+    .featured-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .featured-badge {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 10px;
+      border-radius: 999px;
+      background: var(--accent-cool-soft);
+      color: var(--accent-cool);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .featured-icon-btn {
+      padding: 14px 8px;
+      border-radius: 16px;
+      background: var(--lg-surface-strong);
+      border: 1px solid var(--lg-border);
+      box-shadow: var(--calm-shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent-cool);
+      transition: transform 140ms ease, box-shadow 160ms ease, border-color 160ms ease;
+    }
+    .featured-icon-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-cool);
+      box-shadow: var(--lg-shadow-active);
+    }
+    .featured-icon-btn:active { transform: scale(0.95); }
+    .featured-icon-btn.is-heat { color: var(--accent-heat); }
+    .featured-icon-btn.is-teal { color: var(--accent-teal); }
+    .featured-lbl {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+    .featured-key {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10.5px;
+      color: var(--ink-tertiary);
+    }
+
+    .icon-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .cat-pill {
+      height: 34px;
+      padding: 0 13px;
+      border-radius: 999px;
+      background: var(--lg-pill);
+      border: 1px solid var(--lg-border);
+      font-size: 12.5px;
+      font-weight: 630;
+      color: var(--ink-secondary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 160ms ease, color 160ms ease, box-shadow 160ms ease;
+    }
+    .cat-pill.active {
+      background: var(--lg-pill-active);
+      color: var(--accent-blue);
+      font-weight: 720;
+      box-shadow: var(--lg-lens-shadow);
+    }
+    .icon-search-wrap {
+      position: relative;
+      width: 280px;
+      max-width: 100%;
+    }
+    .icon-search {
+      width: 100%;
+      height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--lg-surface-strong);
+      border: 1px solid var(--lg-border);
+      box-shadow: var(--calm-shadow);
+      font-size: 13px;
+      color: var(--ink-primary);
+      outline: none;
+    }
+    .icon-search::placeholder { color: var(--ink-tertiary); }
+
+    .icon-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+      gap: 10px;
+    }
+    .icon-tile {
+      padding: 14px 8px 12px;
+      border-radius: 16px;
+      background: var(--lg-surface);
+      border: 1px solid var(--lg-border);
+      box-shadow: var(--calm-shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      color: var(--ink-primary);
+      position: relative;
+      transition: transform 140ms ease, border-color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+    }
+    .icon-tile:hover {
+      transform: translateY(-2px);
+      background: var(--lg-surface-strong);
+      border-color: var(--accent-blue);
+      box-shadow: var(--lg-shadow-active);
+    }
+    .icon-tile:active { transform: scale(0.95); }
+    .icon-tile.is-featured::after {
+      content: "";
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-cool);
+    }
+    .icon-tile-zh {
+      font-size: 12px;
+      font-weight: 660;
+      color: var(--ink-primary);
+      text-align: center;
+      line-height: 1.2;
+    }
+    .icon-tile-key {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10.5px;
+      color: var(--ink-tertiary);
+    }
+    .icon-empty {
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--ink-secondary);
+      font-size: 13.5px;
+    }
+
+    /* Interactive Components Playground */
+    .playground-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .demo-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .demo-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .demo-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 720;
+      color: var(--ink-primary);
+    }
+    .demo-badge {
+      height: 22px;
+      padding: 0 9px;
+      border-radius: 999px;
+      background: var(--control-track);
+      color: var(--ink-secondary);
+      font-size: 11px;
+      font-weight: 680;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    /* LiquidRange Styles */
+    .range-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .range-label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--ink-primary);
+    }
+    .range-readout {
+      font-size: 13px;
+      font-weight: 720;
+      color: var(--accent-cool);
+    }
+    .ios-range {
+      position: relative;
+      width: 100%;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      touch-action: none;
+      user-select: none;
+    }
+    .ios-range-track {
+      position: relative;
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--control-track);
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .ios-range-fill {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: calc(12px + (100% - 24px) * var(--range-ratio, 0));
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0EA5E9, #007AFF);
+      pointer-events: none;
+      transition: width 110ms var(--ease-ios-spring);
+    }
+    .ios-range-thumb {
+      position: absolute;
+      top: 50%;
+      left: calc(12px + (100% - 24px) * var(--range-ratio, 0));
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      background: #FFFFFF;
+      border: 0.5px solid rgba(0, 0, 0, 0.14);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+      pointer-events: none;
+      transition: left 110ms var(--ease-ios-spring), transform 110ms ease;
+    }
+    .ios-range.is-dragging .ios-range-fill,
+    .ios-range.is-dragging .ios-range-thumb { transition: none; }
+    .ios-range.is-dragging .ios-range-thumb { transform: translate(-50%, -50%) scale(1.08); }
+    .ios-range.ct-track .ios-range-track {
+      height: 12px;
+      background: linear-gradient(90deg, #FFA73B 0%, #FFE09E 48%, #DCEEFF 100%);
+    }
+    .ios-range.ct-track .ios-range-fill { opacity: 0; }
+
+    /* Curtain Progress Ring Live Preview */
+    .curtain-preview-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 13px;
+      border-radius: 16px;
+      background: var(--lg-surface-strong);
+      border: 1px solid var(--lg-border-subtle);
+    }
+    .curtain-ring-disc {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--curtain-partial-bg);
+      color: var(--curtain-ring-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .curtain-ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+    .curtain-ring-track {
+      fill: none;
+      stroke: rgba(14, 165, 233, 0.18);
+      stroke-width: 2.2;
+    }
+    .curtain-ring-fill {
+      fill: none;
+      stroke: var(--curtain-ring-ink);
+      stroke-width: 2.4;
+      stroke-linecap: round;
+    }
+    .ct-orb {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    /* IosSwitch Rows */
+    .switch-list {
+      border-radius: 18px;
+      background: var(--lg-surface-strong);
+      border: 1px solid var(--lg-border-subtle);
+      overflow: hidden;
+    }
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      min-height: 60px;
+    }
+    .switch-row + .switch-row { border-top: 1px solid var(--divider); }
+    .switch-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+    .switch-title { font-size: 13.5px; font-weight: 680; color: var(--ink-primary); }
+    .switch-sub { font-size: 12px; color: var(--ink-secondary); height: 18px; line-height: 18px; }
+    .ios-switch {
+      position: relative;
+      width: 48px;
+      height: 28px;
+      border-radius: 999px;
+      background: var(--switch-off);
+      flex-shrink: 0;
+      transition: background 220ms ease;
+    }
+    .ios-switch::after {
+      content: "";
+      position: absolute;
+      top: 2.5px;
+      left: 2.5px;
+      width: 23px;
+      height: 23px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+      transition: transform 220ms var(--ease-ios-spring);
+    }
+    .ios-switch.on { background: var(--switch-on); }
+    .ios-switch.on::after { transform: translateX(20px); }
+
+    /* CollapsibleSection + Mini Sticky Footer Sheet */
+    .collapsible-card {
+      border-radius: 16px;
+      background: var(--lg-surface-strong);
+      border: 1px solid var(--lg-border-subtle);
+      box-shadow: var(--collapsible-shadow);
+      overflow: hidden;
+    }
+    .collapsible-header {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      color: var(--ink-primary);
+    }
+    .collapsible-title { font-size: 13px; font-weight: 680; }
+    .collapsible-right { display: inline-flex; align-items: center; gap: 7px; }
+    .collapsible-badge {
+      height: 20px;
+      padding: 0 8px;
+      border-radius: 999px;
+      background: var(--accent-amber-soft);
+      color: var(--accent-amber);
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+    }
+    .collapsible-chevron {
+      display: inline-flex;
+      color: var(--ink-tertiary);
+      transition: transform 240ms var(--ease-ios-sheet);
+    }
+    .collapsible-card.is-open .collapsible-chevron { transform: rotate(180deg); }
+    .collapsible-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 260ms var(--ease-ios-sheet);
+    }
+    .collapsible-card.is-open .collapsible-panel { grid-template-rows: 1fr; }
+    .collapsible-inner { overflow: hidden; min-height: 0; }
+    .collapsible-content {
+      padding: 10px 13px 13px;
+      border-top: 1px solid var(--divider);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+    }
+
+    .mini-sheet-footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--divider);
+    }
+    .mini-cta-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      background: var(--lg-pill);
+      border: 1px solid var(--lg-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-primary);
+      flex-shrink: 0;
+    }
+    .mini-cta-main {
+      flex: 1;
+      height: 46px;
+      border-radius: 999px;
+      background: linear-gradient(155deg, #0EA5E9, #007AFF);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 6px 18px rgba(0, 122, 255, 0.26);
+    }
+
+    /* Native Cross-Slide Mini Phone Demo */
+    .cross-slide-stage {
+      position: relative;
+      min-height: 158px;
+      border-radius: 18px;
+      background: var(--lg-surface-strong);
+      border: 1px solid var(--lg-border-subtle);
+      padding: 14px;
+      overflow: hidden;
+    }
+    .cs-pane {
+      width: 100%;
+    }
+    .cs-pane.is-exit {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      pointer-events: none;
+    }
+    .cs-in-forward { animation: cs-in-f 260ms var(--ease-ios-sheet) both; }
+    .cs-out-forward { animation: cs-out-f 260ms var(--ease-ios-sheet) both; }
+    .cs-in-backward { animation: cs-in-b 260ms var(--ease-ios-sheet) both; }
+    .cs-out-backward { animation: cs-out-b 260ms var(--ease-ios-sheet) both; }
+    @keyframes cs-in-f { from { transform: translate3d(24px, 0, 0); opacity: 0; } to { transform: translate3d(0, 0, 0); opacity: 1; } }
+    @keyframes cs-out-f { from { transform: translate3d(0, 0, 0); opacity: 1; } to { transform: translate3d(-24px, 0, 0); opacity: 0; } }
+    @keyframes cs-in-b { from { transform: translate3d(-24px, 0, 0); opacity: 0; } to { transform: translate3d(0, 0, 0); opacity: 1; } }
+    @keyframes cs-out-b { from { transform: translate3d(0, 0, 0); opacity: 1; } to { transform: translate3d(24px, 0, 0); opacity: 0; } }
+
+    .cs-room-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .cs-room-title { font-size: 16px; font-weight: 740; color: var(--ink-primary); }
+    .cs-room-meta { font-size: 12px; color: var(--ink-secondary); }
+    .cs-mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .cs-mini-tile {
+      padding: 10px 11px;
+      border-radius: 14px;
+      background: var(--lg-surface);
+      border: 1px solid var(--lg-border);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .demo-dock {
+      position: relative;
+      height: 58px;
+      padding: 5px;
+      border-radius: 999px;
+      background: var(--lg-tabbar);
+      border: 1px solid var(--lg-border);
+      box-shadow: var(--lg-shadow-tab);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: center;
+    }
+    .demo-dock-lens {
+      position: absolute;
+      top: 5px;
+      bottom: 5px;
+      left: 5px;
+      width: calc((100% - 10px) / 3);
+      border-radius: 999px;
+      background: var(--lg-lens);
+      border: 1px solid var(--lg-border);
+      box-shadow: var(--lg-lens-shadow);
+      transform: translate3d(calc(var(--active-idx, 0) * 100%), 0, 0);
+      transition: transform 260ms var(--ease-ios-sheet);
+      pointer-events: none;
+    }
+    .demo-dock-btn {
+      position: relative;
+      z-index: 1;
+      height: 46px;
+      border-radius: 999px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 11px;
+      font-weight: 660;
+      color: var(--ink-secondary);
+      transition: color 180ms ease;
+    }
+    .demo-dock-btn.active { color: var(--accent-blue); }
+
+    /* Foldable Duo Visualizer */
+    .duo-panel {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .duo-stage {
+      margin: 0 auto;
+      width: 100%;
+      max-width: 760px;
+      border-radius: 28px;
+      padding: 16px;
+      background: var(--stage-bg);
+      border: 1.5px solid var(--lg-border);
+      box-shadow: var(--duo-sheet-shadow);
+      position: relative;
+      overflow: hidden;
+      transition: max-width 380ms var(--ease-ios-spring);
+    }
+    .duo-stage.is-single { max-width: 390px; }
+    .duo-crease {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 28px;
+      transform: translateX(-50%);
+      background: var(--duo-crease-gradient);
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 220ms ease;
+    }
+    .duo-stage.is-single .duo-crease { opacity: 0; }
+    .duo-crease-tag {
+      writing-mode: vertical-rl;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink-tertiary);
+      letter-spacing: 0.08em;
+      opacity: 0.85;
+    }
+    .duo-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: 28px;
+      row-gap: 12px;
+      position: relative;
+      z-index: 1;
+    }
+    .duo-stage.is-single .duo-columns {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .duo-col-title {
+      font-size: 12.5px;
+      font-weight: 720;
+      color: var(--ink-secondary);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .duo-card-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .duo-mini-card {
+      padding: 11px;
+      border-radius: 16px;
+      background: var(--lg-surface);
+      border: 1px solid var(--lg-border);
+      box-shadow: var(--calm-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .duo-floating-dock {
+      margin: 16px auto 0;
+      width: min(420px, 100%);
+      height: 44px;
+      border-radius: 999px;
+      background: var(--lg-tabbar);
+      border: 1px solid var(--lg-border);
+      box-shadow: var(--duo-dock-shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      font-size: 11.5px;
+      font-weight: 660;
+      color: var(--ink-secondary);
+      position: relative;
+      z-index: 2;
+    }
+    .duo-specs-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .duo-spec-box {
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: var(--lg-surface-strong);
+      border: 1px solid var(--lg-border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .duo-spec-k { font-size: 11.5px; font-weight: 650; color: var(--ink-tertiary); }
+    .duo-spec-v { font-size: 14px; font-weight: 740; color: var(--ink-primary); }
+
+    /* Footer */
+    .site-footer {
+      padding: 22px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .footer-link {
+      color: var(--accent-blue);
+      text-decoration: none;
+      font-weight: 650;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      z-index: var(--z-toast);
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--toast-bg);
+      color: var(--toast-ink);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.24);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 650;
+      transform: translate(-50%, 16px);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: transform 220ms var(--ease-ios-spring), opacity 180ms ease, visibility 0s linear 220ms;
+    }
+    .toast.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+      transition: transform 220ms var(--ease-ios-spring), opacity 180ms ease, visibility 0s linear 0s;
+    }
+    .toast-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #34C759;
+      flex-shrink: 0;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .hero { grid-template-columns: 1fr; padding: 26px 22px; }
+      .principles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .swatch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .featured-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .playground-grid { grid-template-columns: 1fr; }
+      .scale-duo-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .topbar-wrap { top: 8px; padding: 0 10px; }
+      .topbar { padding: 7px 10px; gap: 8px; flex-wrap: wrap; border-radius: 22px; }
+      .nav-links { order: 3; width: 100%; padding-top: 4px; border-top: 1px solid var(--divider); }
+      .page-shell { padding: 18px 14px 72px; gap: 38px; }
+      .hero { padding: 20px 16px; }
+      .hero-deck { grid-template-columns: 1fr 1fr; gap: 9px; }
+      .principles-grid { grid-template-columns: 1fr; }
+      .featured-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .icon-search-wrap { width: 100%; }
+      .icon-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .duo-panel { padding: 16px; }
+      .duo-specs-row { grid-template-columns: 1fr; }
+      .radii-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb o1"></div>
+    <div class="ambient-orb o2"></div>
+    <div class="ambient-orb o3"></div>
+  </div>
+
+  <header class="topbar-wrap">
+    <nav class="topbar" aria-label="主导航">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg class="svg-icon" viewBox="0 0 24 24"><path d="M3.2 10.6L12 3.3l8.8 7.3"/><path d="M5.4 9.2v9.5a2.0 2.0 0 0 0 2.0 2.0h9.2a2.0 2.0 0 0 0 2.0-2.0V9.2"/><path d="M9.6 20.7v-5.3a1.2 1.2 0 0 1 1.2-1.2h2.4a1.2 1.2 0 0 1 1.2 1.2v5.3"/></svg>
+        </span>
+        <span class="brand-name">Liquid Glass Home UI</span>
+      </a>
+
+      <div class="nav-links">
+        <a class="nav-link" href="#principles">设计理念</a>
+        <a class="nav-link" href="#tokens">Design Tokens</a>
+        <a class="nav-link" href="#icons">64 枚图标库</a>
+        <a class="nav-link" href="#playground">基础组件试玩</a>
+        <a class="nav-link" href="#foldable">折叠双屏规范</a>
+      </div>
+
+      <div class="theme-seg" role="group" aria-label="玻璃主题切换">
+        <button type="button" class="theme-btn active" data-theme-set="light">浅色玻璃</button>
+        <button type="button" class="theme-btn" data-theme-set="dark">深色玻璃</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="page-shell" id="top">
+    <!-- Hero -->
+    <section class="glass-panel hero" aria-label="设计系统总览">
+      <div>
+        <div class="hero-eyebrow">Apple iOS 26 Smart Home Design System</div>
+        <h1 class="hero-title">液态玻璃智能家居设计系统与 64 枚 SF 风格图标库</h1>
+        <p class="hero-desc">
+          面向全屋智能中控打磨的光学中性液态玻璃规范。提供单源浅深双模 CSS 与 JSON Design Tokens、64 枚 24x24 统一几何重绘图标、无障碍 React 基础交互组件与折叠双屏避折痕布局标准。
+        </p>
+        <div class="hero-metrics">
+          <span class="metric-pill"><span class="metric-num">64</span> 枚 SF 风格 SVG 图标</span>
+          <span class="metric-pill"><span class="metric-num">0</span> 外部依赖零外链</span>
+          <span class="metric-pill"><span class="metric-num">28px</span> 折叠双屏避折痕</span>
+          <span class="metric-pill"><span class="metric-num">260ms</span> 原生微移溶解翻页</span>
+        </div>
+        <div class="hero-actions">
+          <a class="cta-primary" href="#icons">浏览 64 枚图标库</a>
+          <a class="cta-secondary" href="#playground">试玩基础玻璃组件</a>
+        </div>
+      </div>
+
+      <div class="hero-deck" aria-label="液态玻璃语义卡片预览">
+        <div class="glass-card on-cool hero-tile">
+          <div class="hero-tile-top">
+            <span class="icon-disc cool">
+              <svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 12V3.1M9.75 4.85L12 6.85L14.25 4.85"/><g transform="rotate(60 12 12)"><path d="M12 12V3.1M9.75 4.85L12 6.85L14.25 4.85"/></g><g transform="rotate(120 12 12)"><path d="M12 12V3.1M9.75 4.85L12 6.85L14.25 4.85"/></g><g transform="rotate(180 12 12)"><path d="M12 12V3.1M9.75 4.85L12 6.85L14.25 4.85"/></g><g transform="rotate(240 12 12)"><path d="M12 12V3.1M9.75 4.85L12 6.85L14.25 4.85"/></g><g transform="rotate(300 12 12)"><path d="M12 12V3.1M9.75 4.85L12 6.85L14.25 4.85"/></g></svg>
+            </span>
+            <span class="hero-tile-val">25°C</span>
+          </div>
+          <div>
+            <div class="hero-tile-name">Living Room 空调</div>
+            <div class="hero-tile-sub">制冷防直吹运行中</div>
+          </div>
+        </div>
+
+        <div class="glass-card on-light hero-tile">
+          <div class="hero-tile-top">
+            <span class="icon-disc amber">
+              <svg class="svg-icon" viewBox="0 0 24 24"><path d="M9.0 14.9c-.32-1.15-1.05-2.0-1.92-2.85a5.85 5.85 0 1 1 9.84 0c-.87.85-1.6 1.7-1.92 2.85"/><path d="M9.0 15.0h6.0"/><path d="M9.5 17.7h5.0" stroke-width="1.6"/><path d="M10.4 20.3h3.2" stroke-width="1.6"/></svg>
+            </span>
+            <span class="hero-tile-val">78%</span>
+          </div>
+          <div>
+            <div class="hero-tile-name">Living Room 主灯</div>
+            <div class="hero-tile-sub">暖白 3800K 柔和照明</div>
+          </div>
+        </div>
+
+        <div class="glass-card on-teal hero-tile">
+          <div class="hero-tile-top">
+            <span class="icon-disc teal">
+              <svg class="svg-icon" viewBox="0 0 24 24"><rect x="6.2" y="3.0" width="11.6" height="18.0" rx="3.0"/><path d="M9.4 6.8h5.2" stroke-width="1.5"/><path d="M9.4 9.5h5.2" stroke-width="1.5"/><circle cx="12" cy="15.0" r="2.25"/><circle cx="12" cy="15.0" r="0.65" fill="currentColor" stroke="none" opacity="0.72"/></svg>
+            </span>
+            <span class="hero-tile-val">14</span>
+          </div>
+          <div>
+            <div class="hero-tile-name">Bedroom 净化器</div>
+            <div class="hero-tile-sub">空气优良 自动静音</div>
+          </div>
+        </div>
+
+        <div class="glass-card on-sleep hero-tile">
+          <div class="hero-tile-top">
+            <span class="icon-disc sleep">
+              <svg class="svg-icon" viewBox="0 0 24 24"><path d="M19.8 14.9A7.8 7.8 0 0 1 9.1 4.2a8.3 8.3 0 1 0 10.7 10.7Z"/></svg>
+            </span>
+            <span class="hero-tile-val">23:00</span>
+          </div>
+          <div>
+            <div class="hero-tile-name">Bedroom 睡眠场景</div>
+            <div class="hero-tile-sub">柔和夜灯 低噪守护</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Design Principles -->
+    <section id="principles">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">01 Principles</div>
+          <h2 class="sec-title">核心设计准则</h2>
+          <p class="sec-sub">在真实全屋中控高频触控场景中验证的 4 项工程与视觉铁律</p>
+        </div>
+      </div>
+      <div class="principles-grid">
+        <article class="glass-card principle-card">
+          <span class="icon-disc cool">
+            <svg class="svg-icon" viewBox="0 0 24 24"><path d="M10.8 3.2c.55 3.65 1.55 4.65 5.2 5.2-3.65.55-4.65 1.55-5.2 5.2-.55-3.65-1.55-4.65-5.2-5.2 3.65-.55 4.65-1.55 5.2-5.2Z"/><path d="M17.8 14.0c.32 1.75.85 2.28 2.6 2.6-1.75.32-2.28.85-2.6 2.6-.32-1.75-.85-2.28-2.6-2.6 1.75-.32 2.28-.85 2.6-2.6Z" stroke-width="1.5"/></svg>
+          </span>
+          <h3 class="principle-title">解耦毛玻璃防闪烁</h3>
+          <p class="principle-text">抽屉容器通过独立 <span class="code-tag">::before</span> 承载重度模糊，内部列表禁用嵌套 <span class="code-tag">backdrop-filter</span>，彻底消除动画帧闪断与灰雾。</p>
+        </article>
+
+        <article class="glass-card principle-card">
+          <span class="icon-disc amber">
+            <svg class="svg-icon" viewBox="0 0 24 24"><path d="M2.8 12C4.6 8.3 8.0 6.2 12 6.2s7.4 2.1 9.2 5.8c-1.8 3.7-5.2 5.8-9.2 5.8S4.6 15.7 2.8 12Z"/><circle cx="12" cy="12" r="2.65"/></svg>
+          </span>
+          <h3 class="principle-title">静置锐利文字原则</h3>
+          <p class="principle-text">浮层静置态严格回归 <span class="code-tag">transform: none</span> 与 <span class="code-tag">will-change: auto</span>，配合等宽数字 <span class="code-tag">tnum</span> 实现原生亚像素清晰度。</p>
+        </article>
+
+        <article class="glass-card principle-card">
+          <span class="icon-disc teal">
+            <svg class="svg-icon" viewBox="0 0 24 24"><path d="M4.0 7.5h9.5"/><path d="M17.5 7.5h2.5"/><circle cx="15.5" cy="7.5" r="2.0"/><path d="M4.0 16.5h2.5"/><path d="M10.5 16.5h9.5"/><circle cx="8.5" cy="16.5" r="2.0"/></svg>
+          </span>
+          <h3 class="principle-title">80/20 渐进披露与定高</h3>
+          <p class="principle-text">高频温控直出首屏，低频进阶收纳至折叠区；71px 单行粘性底栏与 44x44px 触摸热区保障零误触与 0px 开关跳动。</p>
+        </article>
+
+        <article class="glass-card principle-card">
+          <span class="icon-disc sleep">
+            <svg class="svg-icon" viewBox="0 0 24 24"><path d="M12 3.1l7.4 2.8v5.4c0 4.8-3.1 8.2-7.4 9.6-4.3-1.4-7.4-4.8-7.4-9.6V5.9L12 3.1Z"/><path d="M9.0 12.1l2.1 2.1 4.1-4.3"/></svg>
+          </span>
+          <h3 class="principle-title">零中点与真实微动效</h3>
+          <p class="principle-text">摒弃中点拼接噪音与缩放呼吸闪烁，以竖线或定高胶囊呈现结构化信息，按家电真实机械轴心执行微动效。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Design Tokens -->
+    <section id="tokens">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">02 Design Tokens</div>
+          <h2 class="sec-title">浅深双模 Design Tokens 实时色板</h2>
+          <p class="sec-sub">点击任意色块、玻璃材质卡、圆角或层级即可一键复制对应的 CSS 自定义属性名</p>
+        </div>
+      </div>
+
+      <div class="tokens-stack">
+        <div>
+          <h3 class="token-group-title">语义色彩体系 (Semantic Accents)</h3>
+          <div class="swatch-grid" id="accentSwatches"></div>
+        </div>
+
+        <div>
+          <h3 class="token-group-title">液态玻璃材质层 (Liquid Glass Surfaces)</h3>
+          <div class="swatch-grid" id="glassSwatches"></div>
+        </div>
+
+        <div class="scale-duo-grid">
+          <div class="glass-card scale-card">
+            <h3 class="token-group-title">圆角体系 (Border Radii)</h3>
+            <div class="radii-row" id="radiiGrid"></div>
+          </div>
+
+          <div class="glass-card scale-card">
+            <h3 class="token-group-title">Z-Index 空间层级 (Elevation Hierarchy)</h3>
+            <div class="z-stack" id="zIndexList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 64 SF-Style Icons Browser -->
+    <section id="icons">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">03 Icon Library</div>
+          <h2 class="sec-title">64 枚统一重绘智能家居 SF 风格图标库</h2>
+          <p class="sec-sub">24x24 光学安全网格 1.75px 统一线宽，点击任意图标即刻复制标准独立 SVG 源码</p>
+        </div>
+      </div>
+
+      <!-- Featured 7 Redrawn AC Airflow & Aux Heat Icons -->
+      <div class="glass-panel featured-strip">
+        <div class="featured-head">
+          <div>
+            <div style="font-size: 15px; font-weight: 740; color: var(--ink-primary);">高光专题 7 枚精细重绘空调扫风、风向与电辅热图标</div>
+            <div style="font-size: 12.5px; color: var(--ink-secondary); margin-top: 3px;">精准区分上下扫风、左右扫风、固定出风方向、防直吹、无风感、自然风与 PTC 电辅热</div>
+          </div>
+          <span class="featured-badge">Featured 7 Icons</span>
+        </div>
+        <div class="featured-grid" id="featuredIconsGrid"></div>
+      </div>
+
+      <div class="icon-toolbar">
+        <div class="cat-pills" id="iconCatPills" role="tablist" aria-label="图标分类筛选"></div>
+        <div class="icon-search-wrap">
+          <input
+            type="search"
+            id="iconSearchInput"
+            class="icon-search"
+            placeholder="搜索图标名称或关键词 (如 防直吹)"
+            aria-label="搜索 64 枚智能家居图标"
+          />
+        </div>
+      </div>
+
+      <div class="icon-grid" id="allIconsGrid" aria-live="polite"></div>
+    </section>
+
+    <!-- Interactive Component Playground -->
+    <section id="playground">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">04 Interactive Primitives</div>
+          <h2 class="sec-title">基础玻璃交互组件现场试玩</h2>
+          <p class="sec-sub">零外链还原 LiquidRange 液态滑块、IosSwitch 无障碍开关、80/20 折叠抽屉与微移溶解翻页</p>
+        </div>
+      </div>
+
+      <div class="playground-grid">
+        <!-- 1. LiquidRange + CurtainSvg -->
+        <div class="glass-card demo-card">
+          <div class="demo-head">
+            <h3 class="demo-title">LiquidRange 液态滑块与动态窗帘</h3>
+            <span class="demo-badge">60fps Pointer Capture</span>
+          </div>
+
+          <div class="range-block">
+            <div class="range-label-row">
+              <span>窗帘开合度与进度环联动</span>
+              <span class="range-readout" id="curtainPctReadout">65%</span>
+            </div>
+            <div
+              class="ios-range"
+              id="curtainSlider"
+              role="slider"
+              tabindex="0"
+              aria-label="窗帘开合度"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="65"
+              style="--range-ratio: 0.65;"
+            >
+              <div class="ios-range-track"><div class="ios-range-fill"></div></div>
+              <div class="ios-range-thumb"></div>
+            </div>
+          </div>
+
+          <div class="curtain-preview-row">
+            <span class="curtain-ring-disc" id="curtainRingDisc">
+              <svg class="curtain-ring-svg" viewBox="0 0 34 34" aria-hidden="true">
+                <circle class="curtain-ring-track" cx="17" cy="17" r="15.6"></circle>
+                <circle class="curtain-ring-fill" id="curtainRingArc" cx="17" cy="17" r="15.6"></circle>
+              </svg>
+              <svg class="svg-icon sm" id="liveCurtainSvg" viewBox="0 0 24 24" aria-hidden="true"></svg>
+            </span>
+            <div style="flex: 1; min-width: 0;">
+              <div style="font-size: 13.5px; font-weight: 680; color: var(--ink-primary);">Living Room 窗帘</div>
+              <div style="font-size: 12px; color: var(--ink-secondary);" id="curtainStatusText">已开启 65%</div>
+            </div>
+          </div>
+
+          <div class="range-block">
+            <div class="range-label-row">
+              <span>色温滑块 (Kelvin 2700K 至 6500K)</span>
+              <span class="range-readout" style="display: inline-flex; align-items: center; gap: 6px; color: var(--accent-amber);">
+                <span class="ct-orb" id="kelvinOrb"></span>
+                <span id="kelvinReadout">4000K</span>
+              </span>
+            </div>
+            <div
+              class="ios-range ct-track"
+              id="kelvinSlider"
+              role="slider"
+              tabindex="0"
+              aria-label="色温调节"
+              aria-valuemin="2700"
+              aria-valuemax="6500"
+              aria-valuenow="4000"
+              style="--range-ratio: 0.342;"
+            >
+              <div class="ios-range-track"><div class="ios-range-fill"></div></div>
+              <div class="ios-range-thumb"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Accessible IosSwitch -->
+        <div class="glass-card demo-card">
+          <div class="demo-head">
+            <h3 class="demo-title">IosSwitch 无障碍开关</h3>
+            <span class="demo-badge">0px Height Jump</span>
+          </div>
+
+          <div class="switch-list">
+            <div class="switch-row">
+              <div class="switch-info">
+                <span class="switch-title">Living Room 主灯</span>
+                <span class="switch-sub" id="swSub1">已开启 暖白舒适照明</span>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-label="Living Room 主灯开关" class="ios-switch on" data-demo-switch="1"></button>
+            </div>
+            <div class="switch-row">
+              <div class="switch-info">
+                <span class="switch-title">空调防直吹柔风</span>
+                <span class="switch-sub" id="swSub2">已开启 导风板向上偏转</span>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-label="空调防直吹柔风开关" class="ios-switch on" data-demo-switch="2"></button>
+            </div>
+            <div class="switch-row">
+              <div class="switch-info">
+                <span class="switch-title">夜间静音免打扰</span>
+                <span class="switch-sub" id="swSub3">已关闭 保持正常提示音</span>
+              </div>
+              <button type="button" role="switch" aria-checked="false" aria-label="夜间静音免打扰开关" class="ios-switch" data-demo-switch="3"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. CollapsibleSection + 71px Sticky Footer -->
+        <div class="glass-card demo-card">
+          <div class="demo-head">
+            <h3 class="demo-title">CollapsibleSection 80/20 折叠与底栏</h3>
+            <span class="demo-badge">71px Sticky Footer</span>
+          </div>
+
+          <div class="collapsible-card" id="demoCollapsible">
+            <button type="button" class="collapsible-header" id="demoCollapsibleBtn" aria-expanded="false">
+              <span class="collapsible-title">进阶风向与辅助功能</span>
+              <span class="collapsible-right">
+                <span class="collapsible-badge">2 项已启用</span>
+                <span class="collapsible-chevron" aria-hidden="true">
+                  <svg class="svg-icon xs" viewBox="0 0 24 24"><path d="M5.5 9.2L12 15.7l6.5-6.5"/></svg>
+                </span>
+              </span>
+            </button>
+            <div class="collapsible-panel" id="demoCollapsiblePanel" aria-hidden="true" inert>
+              <div class="collapsible-inner">
+                <div class="collapsible-content">
+                  <div>收起态设置原生 <span class="code-tag">inert</span> 隔离键盘焦点，展开态以 260ms 平滑推开，避免首屏参数过载。</div>
+                  <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <span class="metric-pill" style="height: 28px; font-size: 11.5px;">上下扫风 开启</span>
+                    <span class="metric-pill" style="height: 28px; font-size: 11.5px;">面板屏显 关闭</span>
+                    <span class="metric-pill" style="height: 28px; font-size: 11.5px;">按键提示音 静音</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mini-sheet-footer">
+            <button type="button" class="mini-cta-icon" id="demoToastBtn" aria-label="快捷辅助操作">
+              <svg class="svg-icon" viewBox="0 0 24 24"><path d="M19.8 14.9A7.8 7.8 0 0 1 9.1 4.2a8.3 8.3 0 1 0 10.7 10.7Z"/></svg>
+            </button>
+            <button type="button" class="mini-cta-main" id="demoPrimaryCta">
+              <svg class="svg-icon sm" viewBox="0 0 24 24"><path d="M12 3.4v7.2"/><path d="M7.0 6.7a7.4 7.4 0 1 0 10.0 0"/></svg>
+              <span>保持制冷运行 25°C</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 4. Native Cross-Slide Mini Transition Demo -->
+        <div class="glass-card demo-card">
+          <div class="demo-head">
+            <h3 class="demo-title">苹果原生微移溶解 (Cross-Slide)</h3>
+            <span class="demo-badge">±24px 260ms</span>
+          </div>
+
+          <div class="cross-slide-stage" id="crossSlideStage">
+            <div class="cs-pane" id="csActivePane"></div>
+          </div>
+
+          <div class="demo-dock" role="tablist" aria-label="虚拟房间翻页演示">
+            <div class="demo-dock-lens" id="demoDockLens" style="--active-idx: 0;"></div>
+            <button type="button" class="demo-dock-btn active" data-room-idx="0" role="tab" aria-selected="true">
+              <svg class="svg-icon sm" viewBox="0 0 24 24"><path d="M4.4 10.8V8.4A2.6 2.6 0 0 1 7.0 5.8h10.0a2.6 2.6 0 0 1 2.6 2.6v2.4"/><path d="M2.8 11.4a1.6 1.6 0 0 1 1.6-1.6h0.8a1.6 1.6 0 0 1 1.6 1.6v2.4h10.4v-2.4a1.6 1.6 0 0 1 1.6-1.6h0.8a1.6 1.6 0 0 1 1.6 1.6v4.4a2.2 2.2 0 0 1-2.2 2.2H5.0a2.2 2.2 0 0 1-2.2-2.2v-4.4Z"/><path d="M5.4 18.0v1.8"/><path d="M18.6 18.0v1.8"/></svg>
+              <span>客厅</span>
+            </button>
+            <button type="button" class="demo-dock-btn" data-room-idx="1" role="tab" aria-selected="false">
+              <svg class="svg-icon sm" viewBox="0 0 24 24"><path d="M4.2 11.2V7.4a2.4 2.4 0 0 1 2.4-2.4h10.8a2.4 2.4 0 0 1 2.4 2.4v3.8"/><path d="M6.5 11.2V9.6a1.5 1.5 0 0 1 1.5-1.5h1.7a1.5 1.5 0 0 1 1.5 1.5v1.6" stroke-width="1.6"/><path d="M12.8 11.2V9.6a1.5 1.5 0 0 1 1.5-1.5h1.7a1.5 1.5 0 0 1 1.5 1.5v1.6" stroke-width="1.6"/><rect x="2.6" y="11.2" width="18.8" height="5.4" rx="2.0"/><path d="M4.6 16.6v2.5"/><path d="M19.4 16.6v2.5"/></svg>
+              <span>卧室</span>
+            </button>
+            <button type="button" class="demo-dock-btn" data-room-idx="2" role="tab" aria-selected="false">
+              <svg class="svg-icon sm" viewBox="0 0 24 24"><path d="M12 3.2C8.7 7.4 6.3 10.5 6.3 14.0a5.7 5.7 0 0 0 11.4 0C17.7 10.5 15.3 7.4 12 3.2Z"/><path d="M9.4 14.3a2.6 2.6 0 0 0 2.6 2.6" stroke-width="1.45" opacity="0.82"/></svg>
+              <span>厨房</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Foldable Dual-Screen Spec -->
+    <section id="foldable">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">05 Foldable Duo Architecture</div>
+          <h2 class="sec-title">折叠双屏 (iPhone Duo) 28px 避折痕自适应规范</h2>
+          <p class="sec-sub">通过单套 @container duo (min-width: 620px) 规则，实现左设备右照明 0 卡片跨折痕体验</p>
+        </div>
+        <div class="theme-seg" role="group" aria-label="单双屏布局演示切换">
+          <button type="button" class="theme-btn active" data-duo-set="duo">折叠双屏 792px</button>
+          <button type="button" class="theme-btn" data-duo-set="single">单屏手机 390px</button>
+        </div>
+      </div>
+
+      <div class="glass-panel duo-panel">
+        <div class="duo-stage" id="duoStage">
+          <div class="duo-crease" aria-hidden="true">
+            <span class="duo-crease-tag">28px HINGE SAFE</span>
+          </div>
+
+          <div class="duo-columns">
+            <div>
+              <div class="duo-col-title">
+                <span>左屏 空间主力设备</span>
+                <span>Left Pane</span>
+              </div>
+              <div class="duo-card-grid">
+                <div class="duo-mini-card">
+                  <span style="font-size: 13px; font-weight: 700;">客厅空调</span>
+                  <span style="font-size: 11.5px; color: var(--accent-cool); font-weight: 650;">制冷 25°C</span>
+                </div>
+                <div class="duo-mini-card">
+                  <span style="font-size: 13px; font-weight: 700;">客厅窗帘</span>
+                  <span style="font-size: 11.5px; color: var(--ink-secondary);">开启 65%</span>
+                </div>
+                <div class="duo-mini-card">
+                  <span style="font-size: 13px; font-weight: 700;">空气净化器</span>
+                  <span style="font-size: 11.5px; color: var(--accent-teal); font-weight: 650;">空气优良</span>
+                </div>
+                <div class="duo-mini-card">
+                  <span style="font-size: 13px; font-weight: 700;">循环风扇</span>
+                  <span style="font-size: 11.5px; color: var(--ink-secondary);">自然风 2 挡</span>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="duo-col-title">
+                <span>右屏 空间照明矩阵</span>
+                <span>Right Pane</span>
+              </div>
+              <div class="duo-card-grid">
+                <div class="duo-mini-card">
+                  <span style="font-size: 13px; font-weight: 700;">客厅主灯</span>
+                  <span style="font-size: 11.5px; color: var(--accent-amber); font-weight: 650;">亮度 78%</span>
+                </div>
+                <div class="duo-mini-card">
+                  <span style="font-size: 13px; font-weight: 700;">氛围灯带</span>
+                  <span style="font-size: 11.5px; color: var(--accent-amber); font-weight: 650;">暖光 3200K</span>
+                </div>
+                <div class="duo-mini-card">
+                  <span style="font-size: 13px; font-weight: 700;">餐厅吊灯</span>
+                  <span style="font-size: 11.5px; color: var(--ink-secondary);">已关闭</span>
+                </div>
+                <div class="duo-mini-card">
+                  <span style="font-size: 13px; font-weight: 700;">玄关射灯</span>
+                  <span style="font-size: 11.5px; color: var(--ink-secondary);">感应待机</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="duo-floating-dock" aria-label="420px 居中悬浮 Dock 示意">
+            <span style="color: var(--accent-blue);">首页</span>
+            <span>客厅</span>
+            <span>卧室</span>
+            <span>厨房</span>
+            <span>阳台</span>
+          </div>
+        </div>
+
+        <div class="duo-specs-row">
+          <div class="duo-spec-box">
+            <span class="duo-spec-k">中轴避折痕间隙</span>
+            <span class="duo-spec-v">28px (窄内屏 26px)</span>
+          </div>
+          <div class="duo-spec-box">
+            <span class="duo-spec-k">居中悬浮 Dock 最大宽度</span>
+            <span class="duo-spec-v">420px 居中收敛</span>
+          </div>
+          <div class="duo-spec-box">
+            <span class="duo-spec-k">居中液态浮窗抽屉</span>
+            <span class="duo-spec-v">460px 四角 30px 圆角</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="glass-panel site-footer">
+      <div>Liquid Glass Home UI Open-Source Design System (MIT License 2026)</div>
+      <div class="footer-links">
+        <a class="footer-link" href="./README.md">README</a>
+        <a class="footer-link" href="./tokens/tokens.json">tokens.json</a>
+        <a class="footer-link" href="./icons/manifest.json">manifest.json</a>
+      </div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="toast-dot"></span>
+    <span id="toastText">已复制到剪贴板</span>
+  </div>
+
+  <script>
+    const ICONS = [{"name":"home","labelZh":"全屋首页","labelEn":"Home Overview","category":"navigation","categoryZh":"空间导航","featured":false,"keywords":["home","house","dock","首页","全屋"],"inner":"<path d=\"M3.2 10.6L12 3.3l8.8 7.3\"/><path d=\"M5.4 9.2v9.5a2.0 2.0 0 0 0 2.0 2.0h9.2a2.0 2.0 0 0 0 2.0-2.0V9.2\"/><path d=\"M9.6 20.7v-5.3a1.2 1.2 0 0 1 1.2-1.2h2.4a1.2 1.2 0 0 1 1.2 1.2v5.3\"/>"},{"name":"sofa","labelZh":"客厅起居","labelEn":"Living Room Sofa","category":"navigation","categoryZh":"空间导航","featured":false,"keywords":["living","lounge","dock","客厅","沙发"],"inner":"<path d=\"M4.4 10.8V8.4A2.6 2.6 0 0 1 7.0 5.8h10.0a2.6 2.6 0 0 1 2.6 2.6v2.4\"/><path d=\"M2.8 11.4a1.6 1.6 0 0 1 1.6-1.6h0.8a1.6 1.6 0 0 1 1.6 1.6v2.4h10.4v-2.4a1.6 1.6 0 0 1 1.6-1.6h0.8a1.6 1.6 0 0 1 1.6 1.6v4.4a2.2 2.2 0 0 1-2.2 2.2H5.0a2.2 2.2 0 0 1-2.2-2.2v-4.4Z\"/><path d=\"M5.4 18.0v1.8\"/><path d=\"M18.6 18.0v1.8\"/>"},{"name":"bed","labelZh":"卧室空间","labelEn":"Bedroom","category":"navigation","categoryZh":"空间导航","featured":false,"keywords":["bedroom","rest","dock","卧室","床"],"inner":"<path d=\"M4.2 11.2V7.4a2.4 2.4 0 0 1 2.4-2.4h10.8a2.4 2.4 0 0 1 2.4 2.4v3.8\"/><path d=\"M6.5 11.2V9.6a1.5 1.5 0 0 1 1.5-1.5h1.7a1.5 1.5 0 0 1 1.5 1.5v1.6\" stroke-width=\"1.6\"/><path d=\"M12.8 11.2V9.6a1.5 1.5 0 0 1 1.5-1.5h1.7a1.5 1.5 0 0 1 1.5 1.5v1.6\" stroke-width=\"1.6\"/><rect x=\"2.6\" y=\"11.2\" width=\"18.8\" height=\"5.4\" rx=\"2.0\"/><path d=\"M4.6 16.6v2.5\"/><path d=\"M19.4 16.6v2.5\"/>"},{"name":"kitchen","labelZh":"厨卫空间","labelEn":"Kitchen & Bath","category":"navigation","categoryZh":"空间导航","featured":false,"keywords":["kitchen","bath","water","厨卫","卫浴"],"inner":"<path d=\"M12 3.2C8.7 7.4 6.3 10.5 6.3 14.0a5.7 5.7 0 0 0 11.4 0C17.7 10.5 15.3 7.4 12 3.2Z\"/><path d=\"M9.4 14.3a2.6 2.6 0 0 0 2.6 2.6\" stroke-width=\"1.45\" opacity=\"0.82\"/>"},{"name":"balcony","labelZh":"玄关阳台","labelEn":"Entry & Balcony","category":"navigation","categoryZh":"空间导航","featured":false,"keywords":["balcony","window","entry","阳台","玄关"],"inner":"<path d=\"M3.6 19.6h16.8\"/><path d=\"M5.6 19.6V5.6a2.0 2.0 0 0 1 2.0-2.0h8.8a2.0 2.0 0 0 1 2.0 2.0v14.0\"/><path d=\"M12 3.6v16.0\" stroke-width=\"1.55\"/><path d=\"M5.6 13.4h12.8\" stroke-width=\"1.55\"/><path d=\"M8.8 13.4v6.2\" stroke-width=\"1.35\" opacity=\"0.65\"/><path d=\"M15.2 13.4v6.2\" stroke-width=\"1.35\" opacity=\"0.65\"/><circle cx=\"14.9\" cy=\"10.4\" r=\"0.85\" fill=\"currentColor\" stroke=\"none\"/>"},{"name":"snowflake","labelZh":"制冷雪花","labelEn":"Cooling Snowflake","category":"climate","categoryZh":"气候与风向","featured":false,"keywords":["cool","ac","cold","制冷","空调"],"inner":"<path d=\"M12 12V3.1M9.75 4.85L12 6.85L14.25 4.85\"/><g transform=\"rotate(60 12 12)\"><path d=\"M12 12V3.1M9.75 4.85L12 6.85L14.25 4.85\"/></g><g transform=\"rotate(120 12 12)\"><path d=\"M12 12V3.1M9.75 4.85L12 6.85L14.25 4.85\"/></g><g transform=\"rotate(180 12 12)\"><path d=\"M12 12V3.1M9.75 4.85L12 6.85L14.25 4.85\"/></g><g transform=\"rotate(240 12 12)\"><path d=\"M12 12V3.1M9.75 4.85L12 6.85L14.25 4.85\"/></g><g transform=\"rotate(300 12 12)\"><path d=\"M12 12V3.1M9.75 4.85L12 6.85L14.25 4.85\"/></g>"},{"name":"sun","labelZh":"制热阳光","labelEn":"Heating Sun","category":"climate","categoryZh":"气候与风向","featured":false,"keywords":["heat","warm","solar","制热","暖阳"],"inner":"<circle cx=\"12\" cy=\"12\" r=\"3.75\"/><g class=\"sun-rays\"><path d=\"M12 3.1V5.25\"/><g transform=\"rotate(45 12 12)\"><path d=\"M12 3.1V5.25\"/></g><g transform=\"rotate(90 12 12)\"><path d=\"M12 3.1V5.25\"/></g><g transform=\"rotate(135 12 12)\"><path d=\"M12 3.1V5.25\"/></g><g transform=\"rotate(180 12 12)\"><path d=\"M12 3.1V5.25\"/></g><g transform=\"rotate(225 12 12)\"><path d=\"M12 3.1V5.25\"/></g><g transform=\"rotate(270 12 12)\"><path d=\"M12 3.1V5.25\"/></g><g transform=\"rotate(315 12 12)\"><path d=\"M12 3.1V5.25\"/></g></g>"},{"name":"fan","labelZh":"循环风扇","labelEn":"Circulation Fan","category":"climate","categoryZh":"气候与风向","featured":false,"keywords":["fan","wind","air","风扇","送风"],"inner":"<circle cx=\"12\" cy=\"12\" r=\"2.05\"/><path d=\"M12 9.95C11.35 6.4 13.7 3.4 16.25 4.35C18.35 5.15 17.75 9.05 13.95 11.15\"/><g transform=\"rotate(90 12 12)\"><path d=\"M12 9.95C11.35 6.4 13.7 3.4 16.25 4.35C18.35 5.15 17.75 9.05 13.95 11.15\"/></g><g transform=\"rotate(180 12 12)\"><path d=\"M12 9.95C11.35 6.4 13.7 3.4 16.25 4.35C18.35 5.15 17.75 9.05 13.95 11.15\"/></g><g transform=\"rotate(270 12 12)\"><path d=\"M12 9.95C11.35 6.4 13.7 3.4 16.25 4.35C18.35 5.15 17.75 9.05 13.95 11.15\"/></g>"},{"name":"purifier","labelZh":"空气净化器","labelEn":"Air Purifier","category":"climate","categoryZh":"气候与风向","featured":false,"keywords":["air","pm25","filter","净化器","新风"],"inner":"<rect x=\"6.2\" y=\"3.0\" width=\"11.6\" height=\"18.0\" rx=\"3.0\"/><path d=\"M9.4 6.8h5.2\" stroke-width=\"1.5\"/><path d=\"M9.4 9.5h5.2\" stroke-width=\"1.5\"/><circle cx=\"12\" cy=\"15.0\" r=\"2.25\"/><circle cx=\"12\" cy=\"15.0\" r=\"0.65\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.72\"/>"},{"name":"robot","labelZh":"扫拖机器人","labelEn":"LIDAR Robot Vacuum","category":"appliances","categoryZh":"家电与厨卫","featured":false,"keywords":["vacuum","clean","floor","扫地机","机器人"],"inner":"<circle cx=\"12\" cy=\"12\" r=\"8.6\"/><path d=\"M8.0 6.3a6.2 6.2 0 0 1 8.0 0\" stroke-width=\"1.5\"/><circle cx=\"12\" cy=\"12\" r=\"2.6\"/><circle cx=\"12\" cy=\"17.2\" r=\"0.85\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.78\"/>"},{"name":"fridge","labelZh":"智能冰箱","labelEn":"Smart Refrigerator","category":"appliances","categoryZh":"家电与厨卫","featured":false,"keywords":["fridge","cold","kitchen","冰箱","冷藏"],"inner":"<rect x=\"6.2\" y=\"2.9\" width=\"11.6\" height=\"18.2\" rx=\"2.6\"/><path d=\"M6.2 10.2h11.6\"/><path d=\"M9.1 5.6v2.1\" stroke-width=\"1.6\"/><path d=\"M9.1 12.8v3.6\" stroke-width=\"1.6\"/>"},{"name":"flame","labelZh":"燃气热水","labelEn":"Water Heater Flame","category":"appliances","categoryZh":"家电与厨卫","featured":false,"keywords":["water","heater","gas","热水器","火焰"],"inner":"<path class=\"flame-outer\" d=\"M12 3.1C14.7 6.3 18.2 9.2 18.2 13.9a6.2 6.2 0 1 1-12.4 0c0-2.5 1.1-4.8 2.65-6.65.18 1.65 1.05 2.75 2.15 2.75.45-2.5.65-4.75 1.4-6.9Z\"/><path class=\"flame-inner\" d=\"M12 11.4c1.35 1.55 2.6 2.9 2.6 4.8a2.6 2.6 0 0 1-5.2 0c0-1.9 1.25-3.25 2.6-4.8Z\" fill=\"currentColor\" fill-opacity=\"0.34\" stroke=\"none\"/>"},{"name":"washer","labelZh":"滚筒洗衣机","labelEn":"Front-Load Washer","category":"appliances","categoryZh":"家电与厨卫","featured":false,"keywords":["laundry","wash","drum","洗衣机","洗涤"],"inner":"<rect x=\"4.4\" y=\"3.0\" width=\"15.2\" height=\"18.0\" rx=\"2.6\"/><path d=\"M4.4 7.6h15.2\"/><circle cx=\"7.4\" cy=\"5.3\" r=\"0.78\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"10.0\" cy=\"5.3\" r=\"0.78\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M14.2 5.3h2.4\" stroke-width=\"1.5\"/><circle cx=\"12\" cy=\"14.2\" r=\"4.3\"/><g class=\"washer-drum\"><path d=\"M9.6 13.85c.8-.9 1.6-.9 2.4 0s1.6.9 2.4 0\" stroke-width=\"1.5\"/><path d=\"M10.25 16.05a2.55 2.55 0 0 0 3.5 0\" stroke-width=\"1.4\" opacity=\"0.76\"/></g>"},{"name":"dishwasher","labelZh":"智能洗碗机","labelEn":"Smart Dishwasher","category":"appliances","categoryZh":"家电与厨卫","featured":false,"keywords":["dish","kitchen","spray","洗碗机","餐具"],"inner":"<defs><clipPath id=\"dwClip\"><rect x=\"6.1\" y=\"9.2\" width=\"11.8\" height=\"9.6\" rx=\"1.2\"/></clipPath></defs><rect x=\"4.4\" y=\"3.4\" width=\"15.2\" height=\"17.2\" rx=\"2.6\"/><path d=\"M4.4 7.8h15.2\"/><circle cx=\"7.5\" cy=\"5.6\" r=\"0.78\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"10.1\" cy=\"5.6\" r=\"0.78\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M14.2 5.6h2.4\" stroke-width=\"1.5\"/><g clip-path=\"url(#dwClip)\"><g class=\"dw-spray-track\" stroke-width=\"1.55\"><path d=\"M8.2 12.0h7.6\"/><path d=\"M9.4 15.8h5.2\"/><path d=\"M8.2 19.6h7.6\"/><path d=\"M9.4 23.4h5.2\"/></g></g>"},{"name":"hood","labelZh":"抽油烟机","labelEn":"Range Hood","category":"appliances","categoryZh":"家电与厨卫","featured":false,"keywords":["kitchen","smoke","exhaust","油烟机","烟机"],"inner":"<path d=\"M9.1 3.2h5.8v4.6l5.2 5.05a1.2 1.2 0 0 1 .35.85v1.6a1.1 1.1 0 0 1-1.1 1.1H4.65a1.1 1.1 0 0 1-1.1-1.1v-1.6a1.2 1.2 0 0 1 .35-.85L9.1 7.8V3.2Z\"/><path d=\"M6.8 14.0h10.4\" stroke-width=\"1.35\" opacity=\"0.52\"/><path d=\"M8.2 19.6v-1.3\" stroke-width=\"1.6\"/><path d=\"M12 20.2v-1.7\" stroke-width=\"1.6\"/><path d=\"M15.8 19.6v-1.3\" stroke-width=\"1.6\"/>"},{"name":"bathHeater","labelZh":"天花浴霸","labelEn":"Ceiling Bath Heater","category":"appliances","categoryZh":"家电与厨卫","featured":false,"keywords":["bath","warm","ceiling","浴霸","卫浴"],"inner":"<defs><clipPath id=\"bhClip\"><rect x=\"4.8\" y=\"6.6\" width=\"14.4\" height=\"10.8\" rx=\"1.6\"/></clipPath></defs><rect x=\"3.4\" y=\"4.8\" width=\"17.2\" height=\"14.4\" rx=\"3.2\"/><g clip-path=\"url(#bhClip)\"><g class=\"heat-wave-track\" stroke-width=\"1.6\"><path d=\"M7.8 16.0c-1.3-1.2 1.3-2.3 0-3.5s1.3-2.3 0-3.5\"/><path d=\"M12.0 16.0c-1.3-1.2 1.3-2.3 0-3.5s1.3-2.3 0-3.5\"/><path d=\"M16.2 16.0c-1.3-1.2 1.3-2.3 0-3.5s1.3-2.3 0-3.5\"/></g></g>"},{"name":"claw","labelZh":"机械抓夹","labelEn":"Mechanical Claw Gantry","category":"appliances","categoryZh":"家电与厨卫","featured":false,"keywords":["claw","gantry","arcade","抓夹","娱乐"],"inner":"<defs><clipPath id=\"clClip\"><rect x=\"5.0\" y=\"5.0\" width=\"14.0\" height=\"10.8\" rx=\"1.0\"/></clipPath></defs><rect x=\"3.8\" y=\"3.4\" width=\"16.4\" height=\"17.2\" rx=\"2.8\"/><path d=\"M3.8 16.2h16.4\"/><path d=\"M5.6 6.6h12.8\" stroke-width=\"1.35\" opacity=\"0.50\"/><circle cx=\"9.2\" cy=\"18.4\" r=\"0.95\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.78\"/><circle cx=\"14.8\" cy=\"18.4\" r=\"0.95\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.78\"/><g clip-path=\"url(#clClip)\"><g class=\"claw-trolley\" stroke-width=\"1.65\"><path d=\"M12 6.6v3.6\"/><circle cx=\"12\" cy=\"10.2\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\"/><path class=\"claw-arm-l\" d=\"M12 10.2L9.35 12.5L10.5 14.1\"/><path class=\"claw-arm-r\" d=\"M12 10.2L14.65 12.5L13.5 14.1\"/></g></g>"},{"name":"curtain","labelZh":"电动窗帘","labelEn":"Motorized Curtain","category":"appliances","categoryZh":"家电与厨卫","featured":false,"keywords":["curtain","shade","blind","窗帘","遮阳"],"inner":"<path d=\"M3.0 4.4h18.0\"/><rect x=\"4.2\" y=\"6.6\" width=\"15.6\" height=\"12.8\" rx=\"1.8\" opacity=\"0.26\" stroke-width=\"1.4\"/><rect x=\"13.2\" y=\"5.5\" width=\"6.6\" height=\"14.2\" rx=\"1.3\" fill=\"currentColor\" fill-opacity=\"0.20\" stroke-width=\"1.65\"/><path d=\"M16.5 6.8v11.6\" stroke-width=\"1.35\" opacity=\"0.56\"/>"},{"name":"hanger","labelZh":"智能晾衣架","labelEn":"Smart Drying Rack","category":"appliances","categoryZh":"家电与厨卫","featured":false,"keywords":["airer","clothes","balcony","晾衣架","阳台"],"inner":"<path d=\"M12 7.8v-0.7a2.15 2.15 0 1 0-2.15-2.15\"/><path d=\"M12 7.8L19.6 13.5a1.55 1.55 0 0 1-.94 2.8H5.34a1.55 1.55 0 0 1-.94-2.8L12 7.8Z\"/><path d=\"M7.6 19.2h8.8\" stroke-width=\"1.45\" opacity=\"0.58\"/>"},{"name":"speaker","labelZh":"智能音箱","labelEn":"Smart Speaker","category":"appliances","categoryZh":"家电与厨卫","featured":false,"keywords":["audio","music","voice","音箱","语音"],"inner":"<rect x=\"6.2\" y=\"3.0\" width=\"11.6\" height=\"18.0\" rx=\"3.6\"/><circle cx=\"12\" cy=\"14.2\" r=\"2.9\"/><circle cx=\"12\" cy=\"14.2\" r=\"0.85\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"12\" cy=\"7.4\" r=\"1.25\" stroke-width=\"1.55\"/>"},{"name":"lock","labelZh":"智能门锁","labelEn":"Smart Door Lock","category":"appliances","categoryZh":"家电与厨卫","featured":false,"keywords":["security","door","entry","门锁","安防"],"inner":"<rect x=\"5.0\" y=\"10.6\" width=\"14.0\" height=\"9.8\" rx=\"2.8\"/><path d=\"M8.2 10.6V7.4a3.8 3.8 0 0 1 7.6 0v3.2\"/><circle cx=\"12\" cy=\"14.8\" r=\"1.15\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M12 15.5v1.6\" stroke-width=\"1.5\"/>"},{"name":"bulb","labelZh":"智能照明","labelEn":"Smart Light Bulb","category":"lighting","categoryZh":"照明与场景","featured":false,"keywords":["light","lamp","dimmer","灯光","照明"],"inner":"<path d=\"M9.0 14.9c-.32-1.15-1.05-2.0-1.92-2.85a5.85 5.85 0 1 1 9.84 0c-.87.85-1.6 1.7-1.92 2.85\"/><path d=\"M9.0 15.0h6.0\"/><path d=\"M9.5 17.7h5.0\" stroke-width=\"1.6\"/><path d=\"M10.4 20.3h3.2\" stroke-width=\"1.6\"/>"},{"name":"droplet","labelZh":"除湿水滴","labelEn":"Dehumidify Droplet","category":"climate","categoryZh":"气候与风向","featured":false,"keywords":["dry","humidity","water","除湿","湿度"],"inner":"<path d=\"M12 3.2C8.7 7.4 6.4 10.5 6.4 14.0a5.6 5.6 0 0 0 11.2 0C17.6 10.5 15.3 7.4 12 3.2Z\"/>"},{"name":"wind","labelZh":"气流风速","labelEn":"Airflow Wind","category":"climate","categoryZh":"气候与风向","featured":false,"keywords":["wind","breeze","speed","风速","送风"],"inner":"<path d=\"M3.2 8.2h10.8a2.3 2.3 0 1 0-2.3-2.3\"/><path d=\"M3.2 12.2h15.2a2.4 2.4 0 1 1-2.4 2.4\"/><path d=\"M3.2 16.2h7.8a2.0 2.0 0 1 1-2.0 2.0\"/>"},{"name":"smartBed","labelZh":"电动智能床","labelEn":"Adjustable Smart Bed","category":"appliances","categoryZh":"家电与厨卫","featured":false,"keywords":["bed","zero-g","sleep","智能床","零重力"],"inner":"<path d=\"M4.4 10.6V7.1a2.3 2.3 0 0 1 2.3-2.3h10.6a2.3 2.3 0 0 1 2.3 2.3v3.5\"/><path d=\"M6.7 10.6V9.2a1.45 1.45 0 0 1 1.45-1.45h1.6a1.45 1.45 0 0 1 1.45 1.45v1.4\" stroke-width=\"1.55\"/><path d=\"M12.8 10.6V9.2a1.45 1.45 0 0 1 1.45-1.45h1.6a1.45 1.45 0 0 1 1.45 1.45v1.4\" stroke-width=\"1.55\"/><rect x=\"2.6\" y=\"10.6\" width=\"18.8\" height=\"4.8\" rx=\"1.9\"/><path d=\"M5.4 18.5c2.2-0.9 4.4-0.9 6.6 0s4.4 0.9 6.6 0\" stroke-width=\"1.55\" opacity=\"0.82\"/>"},{"name":"gear","labelZh":"系统设置","labelEn":"Settings Gear","category":"controls","categoryZh":"交互与系统","featured":false,"keywords":["settings","config","gear","设置","配置"],"inner":"<circle cx=\"12\" cy=\"12\" r=\"2.85\"/><path d=\"M9.74 5.71Q10.37 5.45 10.54 4.66L10.70 3.91Q10.88 3.12 11.64 3.12L12.36 3.12Q13.12 3.12 13.30 3.91L13.46 4.66Q13.63 5.45 14.26 5.71L14.85 5.95Q15.48 6.21 16.16 5.78L16.80 5.37Q17.49 4.93 18.02 5.47L18.53 5.98Q19.07 6.51 18.63 7.20L18.22 7.84Q17.79 8.52 18.05 9.15L18.29 9.74Q18.55 10.37 19.34 10.54L20.09 10.70Q20.88 10.88 20.88 11.64L20.88 12.36Q20.88 13.12 20.09 13.30L19.34 13.46Q18.55 13.63 18.29 14.26L18.05 14.85Q17.79 15.48 18.22 16.16L18.63 16.80Q19.07 17.49 18.53 18.02L18.02 18.53Q17.49 19.07 16.80 18.63L16.16 18.22Q15.48 17.79 14.85 18.05L14.26 18.29Q13.63 18.55 13.46 19.34L13.30 20.09Q13.12 20.88 12.36 20.88L11.64 20.88Q10.88 20.88 10.70 20.09L10.54 19.34Q10.37 18.55 9.74 18.29L9.15 18.05Q8.52 17.79 7.84 18.22L7.20 18.63Q6.51 19.07 5.98 18.53L5.47 18.02Q4.93 17.49 5.37 16.80L5.78 16.16Q6.21 15.48 5.95 14.85L5.71 14.26Q5.45 13.63 4.66 13.46L3.91 13.30Q3.12 13.12 3.12 12.36L3.12 11.64Q3.12 10.88 3.91 10.70L4.66 10.54Q5.45 10.37 5.71 9.74L5.95 9.15Q6.21 8.52 5.78 7.84L5.37 7.20Q4.93 6.51 5.47 5.98L5.98 5.47Q6.51 4.93 7.20 5.37L7.84 5.78Q8.52 6.21 9.15 5.95Z\"/>"},{"name":"back","labelZh":"返回上一页","labelEn":"Navigate Back","category":"navigation","categoryZh":"空间导航","featured":false,"keywords":["back","left","chevron","返回","后退"],"inner":"<path d=\"M14.6 5.5L8.1 12l6.5 6.5\"/>"},{"name":"chevron","labelZh":"进入详情","labelEn":"Chevron Forward","category":"navigation","categoryZh":"空间导航","featured":false,"keywords":["next","right","detail","详情","箭头"],"inner":"<path d=\"M9.4 5.5L15.9 12l-6.5 6.5\"/>"},{"name":"chevronDown","labelZh":"展开折叠","labelEn":"Chevron Down","category":"navigation","categoryZh":"空间导航","featured":false,"keywords":["expand","collapse","down","展开","折叠"],"inner":"<path d=\"M5.5 9.2L12 15.7l6.5-6.5\"/>"},{"name":"close","labelZh":"关闭浮层","labelEn":"Close Dismiss","category":"controls","categoryZh":"交互与系统","featured":false,"keywords":["close","cancel","x","关闭","取消"],"inner":"<path d=\"M6.2 6.2L17.8 17.8\"/><path d=\"M17.8 6.2L6.2 17.8\"/>"},{"name":"power","labelZh":"电源开关","labelEn":"Power Toggle","category":"controls","categoryZh":"交互与系统","featured":false,"keywords":["power","on","off","电源","开关"],"inner":"<path d=\"M12 3.4v7.2\"/><path d=\"M7.0 6.7a7.4 7.4 0 1 0 10.0 0\"/>"},{"name":"play","labelZh":"开始运行","labelEn":"Play Start","category":"controls","categoryZh":"交互与系统","featured":false,"keywords":["play","start","run","开始","启动"],"inner":"<path d=\"M7.6 5.75a1.25 1.25 0 0 1 1.9-1.08l9.8 6.25a1.25 1.25 0 0 1 0 2.16l-9.8 6.25a1.25 1.25 0 0 1-1.9-1.08V5.75Z\" fill=\"currentColor\" stroke=\"none\"/>"},{"name":"pause","labelZh":"暂停任务","labelEn":"Pause","category":"controls","categoryZh":"交互与系统","featured":false,"keywords":["pause","hold","wait","暂停","挂起"],"inner":"<rect x=\"6.4\" y=\"5.2\" width=\"3.9\" height=\"13.6\" rx=\"1.45\" fill=\"currentColor\" stroke=\"none\"/><rect x=\"13.7\" y=\"5.2\" width=\"3.9\" height=\"13.6\" rx=\"1.45\" fill=\"currentColor\" stroke=\"none\"/>"},{"name":"stop","labelZh":"停止结束","labelEn":"Stop","category":"controls","categoryZh":"交互与系统","featured":false,"keywords":["stop","end","halt","停止","结束"],"inner":"<rect x=\"5.8\" y=\"5.8\" width=\"12.4\" height=\"12.4\" rx=\"2.8\" fill=\"currentColor\" stroke=\"none\"/>"},{"name":"minus","labelZh":"数值递减","labelEn":"Decrement Minus","category":"controls","categoryZh":"交互与系统","featured":false,"keywords":["minus","decrease","stepper","减少","步进"],"inner":"<path d=\"M5.2 12h13.6\"/>"},{"name":"plus","labelZh":"数值递增","labelEn":"Increment Plus","category":"controls","categoryZh":"交互与系统","featured":false,"keywords":["plus","add","stepper","增加","步进"],"inner":"<path d=\"M12 5.2v13.6\"/><path d=\"M5.2 12h13.6\"/>"},{"name":"arrowUp","labelZh":"上升展开","labelEn":"Move Up","category":"controls","categoryZh":"交互与系统","featured":false,"keywords":["up","raise","arrow","上升","向上"],"inner":"<path d=\"M12 18.5V5.5\"/><path d=\"M6.8 10.7L12 5.5l5.2 5.2\"/>"},{"name":"arrowDown","labelZh":"下降收起","labelEn":"Move Down","category":"controls","categoryZh":"交互与系统","featured":false,"keywords":["down","lower","arrow","下降","向下"],"inner":"<path d=\"M12 5.5v13.0\"/><path d=\"M6.8 13.3L12 18.5l5.2-5.2\"/>"},{"name":"check","labelZh":"确认选中","labelEn":"Checkmark","category":"controls","categoryZh":"交互与系统","featured":false,"keywords":["check","done","ok","确认","选中"],"inner":"<path d=\"M5.2 12.6l4.4 4.4L18.8 7.4\"/>"},{"name":"checkCircle","labelZh":"状态正常","labelEn":"Status Verified","category":"controls","categoryZh":"交互与系统","featured":false,"keywords":["verified","ok","circle","正常","完成"],"inner":"<circle cx=\"12\" cy=\"12\" r=\"8.6\"/><path d=\"M8.4 12.3l2.4 2.4 4.9-5.0\"/>"},{"name":"sliders","labelZh":"参数调节","labelEn":"Parameter Sliders","category":"controls","categoryZh":"交互与系统","featured":false,"keywords":["tune","adjust","filter","调节","参数"],"inner":"<path d=\"M4.0 7.5h9.5\"/><path d=\"M17.5 7.5h2.5\"/><circle cx=\"15.5\" cy=\"7.5\" r=\"2.0\"/><path d=\"M4.0 16.5h2.5\"/><path d=\"M10.5 16.5h9.5\"/><circle cx=\"8.5\" cy=\"16.5\" r=\"2.0\"/>"},{"name":"log","labelZh":"智能日志","labelEn":"Activity Log","category":"controls","categoryZh":"交互与系统","featured":false,"keywords":["log","history","timeline","日志","记录"],"inner":"<rect x=\"5.0\" y=\"3.2\" width=\"14.0\" height=\"17.6\" rx=\"2.6\"/><path d=\"M8.6 8.2h6.8\" stroke-width=\"1.55\"/><path d=\"M8.6 12.0h6.8\" stroke-width=\"1.55\"/><path d=\"M8.6 15.8h4.2\" stroke-width=\"1.55\"/>"},{"name":"trash","labelZh":"清除删除","labelEn":"Delete Trash","category":"controls","categoryZh":"交互与系统","featured":false,"keywords":["delete","remove","clear","删除","清理"],"inner":"<path d=\"M4.2 6.6h15.6\"/><path d=\"M9.2 6.6V4.9a1.4 1.4 0 0 1 1.4-1.4h2.8a1.4 1.4 0 0 1 1.4 1.4v1.7\"/><path d=\"M6.2 6.6l.85 11.9a2.0 2.0 0 0 0 2.0 1.85h5.9a2.0 2.0 0 0 0 2.0-1.85l.85-11.9\"/><path d=\"M10.0 10.6v5.8\" stroke-width=\"1.5\"/><path d=\"M14.0 10.6v5.8\" stroke-width=\"1.5\"/>"},{"name":"moon","labelZh":"夜间睡眠","labelEn":"Night Sleep Mode","category":"lighting","categoryZh":"照明与场景","featured":false,"keywords":["night","sleep","dark","夜间","睡眠"],"inner":"<path d=\"M19.8 14.9A7.8 7.8 0 0 1 9.1 4.2a8.3 8.3 0 1 0 10.7 10.7Z\"/>"},{"name":"doorOut","labelZh":"外出离家","labelEn":"Away Mode Door","category":"navigation","categoryZh":"空间导航","featured":false,"keywords":["away","exit","door","离家","外出"],"inner":"<path d=\"M10.2 20.2H6.4a2.2 2.2 0 0 1-2.2-2.2V6.0a2.2 2.2 0 0 1 2.2-2.2h3.8\"/><path d=\"M15.6 8.2L19.8 12l-4.2 3.8\"/><path d=\"M10.0 12h9.8\"/>"},{"name":"personOut","labelZh":"成员离开","labelEn":"Member Departure","category":"navigation","categoryZh":"空间导航","featured":false,"keywords":["leave","person","away","离开","出行"],"inner":"<circle cx=\"9.0\" cy=\"6.6\" r=\"2.5\"/><path d=\"M4.2 18.8v-1.8a3.8 3.8 0 0 1 3.8-3.8h2.0a3.8 3.8 0 0 1 3.8 3.8v1.8\"/><path d=\"M16.2 9.4l3.6 3.1-3.6 3.1\"/><path d=\"M14.0 12.5h5.8\"/>"},{"name":"shield","labelZh":"安全守护","labelEn":"Security Shield","category":"controls","categoryZh":"交互与系统","featured":false,"keywords":["shield","safe","guard","安全","守护"],"inner":"<path d=\"M12 3.1l7.4 2.8v5.4c0 4.8-3.1 8.2-7.4 9.6-4.3-1.4-7.4-4.8-7.4-9.6V5.9L12 3.1Z\"/><path d=\"M9.0 12.1l2.1 2.1 4.1-4.3\"/>"},{"name":"bellOff","labelZh":"勿扰静音","labelEn":"Mute Notifications","category":"controls","categoryZh":"交互与系统","featured":false,"keywords":["mute","dnd","bell","勿扰","静默"],"inner":"<path d=\"M9.5 18.6a2.5 2.5 0 0 0 5.0 0\"/><path d=\"M8.9 6.3a4.6 4.6 0 0 1 7.7 3.4v2.6\"/><path d=\"M7.4 9.7v3.4L5.8 15.6h9.6\"/><path d=\"M4.2 4.2L19.8 19.8\"/>"},{"name":"alert","labelZh":"异常告警","labelEn":"Alert Warning","category":"controls","categoryZh":"交互与系统","featured":false,"keywords":["warning","error","alert","告警","提示"],"inner":"<path d=\"M10.65 4.45a1.56 1.56 0 0 1 2.7 0l7.1 12.3a1.56 1.56 0 0 1-1.35 2.35H4.9a1.56 1.56 0 0 1-1.35-2.35l7.1-12.3Z\"/><path d=\"M12 9.4v4.1\"/><circle cx=\"12\" cy=\"16.2\" r=\"0.95\" fill=\"currentColor\" stroke=\"none\"/>"},{"name":"autoMode","labelZh":"自动温控","labelEn":"Auto Climate Mode","category":"climate","categoryZh":"气候与风向","featured":false,"keywords":["auto","ai","smart","自动","托管"],"inner":"<circle cx=\"12\" cy=\"12\" r=\"8.6\"/><path d=\"M9.1 15.6L12 8.2l2.9 7.4\" stroke-width=\"1.6\"/><path d=\"M10.1 13.3h3.8\" stroke-width=\"1.5\"/>"},{"name":"swingV","labelZh":"上下扫风","labelEn":"Vertical Airflow Swing","category":"climate","categoryZh":"气候与风向","featured":true,"keywords":["swing","vertical","ac","上下扫风","扫风"],"inner":"<path d=\"M19.4 10.2C16.5 9.6 13.8 8.3 11.4 6.2\"/><path d=\"M19.4 13.8C16.5 14.4 13.8 15.7 11.4 17.8\"/><path d=\"M7.2 5.4A11.8 11.8 0 0 0 7.2 18.6\"/><path d=\"M5.6 7.0L7.2 5.2L8.3 7.2\" stroke-width=\"1.55\"/><path d=\"M5.6 17.0L7.2 18.8L8.3 16.8\" stroke-width=\"1.55\"/>"},{"name":"swingH","labelZh":"左右扫风","labelEn":"Horizontal Airflow Swing","category":"climate","categoryZh":"气候与风向","featured":true,"keywords":["swing","horizontal","ac","左右扫风","扫风"],"inner":"<path d=\"M10.2 4.6C9.6 7.5 8.3 10.2 6.2 12.6\"/><path d=\"M13.8 4.6C14.4 7.5 15.7 10.2 17.8 12.6\"/><path d=\"M5.4 16.8A11.8 11.8 0 0 0 18.6 16.8\"/><path d=\"M7.0 18.4L5.2 16.8L7.2 15.7\" stroke-width=\"1.55\"/><path d=\"M17.0 18.4L18.8 16.8L16.8 15.7\" stroke-width=\"1.55\"/>"},{"name":"windDir","labelZh":"固定风向","labelEn":"Fixed Louver Direction","category":"climate","categoryZh":"气候与风向","featured":true,"keywords":["direction","angle","louver","风向","出风方向"],"inner":"<path d=\"M5.6 5.2h12.0a1.2 1.2 0 0 1 1.2 1.2v12.0\"/><path d=\"M6.0 6.6A12.2 12.2 0 0 0 17.4 18.0\" stroke-width=\"1.4\" stroke-dasharray=\"1.8 2.5\" opacity=\"0.72\"/><path d=\"M9.6 14.4L15.6 8.4\"/><path d=\"M11.4 8.4h4.2v4.2\"/>"},{"name":"indirectWind","labelZh":"防直吹","labelEn":"Indirect Airflow","category":"climate","categoryZh":"气候与风向","featured":true,"keywords":["indirect","comfort","avoid","防直吹","柔风"],"inner":"<circle cx=\"9.6\" cy=\"11.6\" r=\"2.55\"/><path d=\"M5.0 19.4a4.7 4.7 0 0 1 9.2 0\"/><path d=\"M11.4 5.5c1.3-1.1 2.7-.9 3.6.3s2.3 1.4 3.8.2\" stroke-width=\"1.6\"/><path d=\"M13.7 8.8c1.1-.8 2.2-.7 3.0.3s1.9 1.1 3.1.1\" stroke-width=\"1.5\" opacity=\"0.86\"/>"},{"name":"breezeless","labelZh":"无风感","labelEn":"Breezeless Micro-Mist","category":"climate","categoryZh":"气候与风向","featured":true,"keywords":["breezeless","soft","mist","无风感","柔风"],"inner":"<path d=\"M3.4 8.2c1.7-.9 3.3.9 5.0 0s2.5-.5 3.1 0\" stroke-width=\"1.6\"/><path d=\"M3.4 12.0c1.7-.9 3.3.9 5.0 0s2.5-.5 3.1 0\" stroke-width=\"1.6\"/><path d=\"M3.4 15.8c1.7-.9 3.3.9 5.0 0s2.5-.5 3.1 0\" stroke-width=\"1.6\"/><circle cx=\"14.5\" cy=\"8.2\" r=\"0.95\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"14.5\" cy=\"12.0\" r=\"0.95\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"14.5\" cy=\"15.8\" r=\"0.95\" fill=\"currentColor\" stroke=\"none\"/><circle cx=\"17.5\" cy=\"10.1\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.74\"/><circle cx=\"17.5\" cy=\"13.9\" r=\"0.9\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.74\"/><circle cx=\"20.2\" cy=\"12.0\" r=\"0.85\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.48\"/>"},{"name":"naturalWind","labelZh":"自然风","labelEn":"Natural Breeze","category":"climate","categoryZh":"气候与风向","featured":true,"keywords":["natural","leaf","eco","自然风","舒适风"],"inner":"<path d=\"M3.4 9.5h7.0a2.0 2.0 0 1 0-2.0-2.0\" stroke-width=\"1.65\"/><path d=\"M3.4 13.8h5.6\" stroke-width=\"1.65\"/><path d=\"M20.2 7.0c-4.3 0-7.7 2.4-8.1 7.9 4.3.4 7.9-1.8 8.1-7.9Z\"/><path d=\"M11.3 16.5c1.6-1.9 3.6-3.7 5.8-5.1\" stroke-width=\"1.45\"/>"},{"name":"auxHeat","labelZh":"电辅热","labelEn":"Auxiliary PTC Heat","category":"climate","categoryZh":"气候与风向","featured":true,"keywords":["ptc","coil","electric","heat","电辅热","辅热"],"inner":"<path d=\"M3.8 12.0h16.4\"/><path d=\"M6.8 17.6V7.8a1.7 1.7 0 0 1 3.4 0v8.4a1.8 1.8 0 0 0 3.6 0V7.8a1.7 1.7 0 0 1 3.4 0v9.8\"/>"},{"name":"eye","labelZh":"护眼模式","labelEn":"Eye Care Display","category":"lighting","categoryZh":"照明与场景","featured":false,"keywords":["eye","view","comfort","护眼","视效"],"inner":"<path d=\"M2.8 12C4.6 8.3 8.0 6.2 12 6.2s7.4 2.1 9.2 5.8c-1.8 3.7-5.2 5.8-9.2 5.8S4.6 15.7 2.8 12Z\"/><circle cx=\"12\" cy=\"12\" r=\"2.65\"/>"},{"name":"volumeOff","labelZh":"声音关闭","labelEn":"Volume Muted","category":"controls","categoryZh":"交互与系统","featured":false,"keywords":["mute","silent","audio","静音","关声音"],"inner":"<path d=\"M10.9 5.7L6.8 9.0H4.3a1.2 1.2 0 0 0-1.2 1.2v3.6a1.2 1.2 0 0 0 1.2 1.2h2.5l4.1 3.3a.85.85 0 0 0 1.38-.66V6.36a.85.85 0 0 0-1.38-.66Z\"/><path d=\"M16.0 9.6l4.6 4.8\"/><path d=\"M20.6 9.6l-4.6 4.8\"/>"},{"name":"volume","labelZh":"提示音量","labelEn":"Volume Sound","category":"controls","categoryZh":"交互与系统","featured":false,"keywords":["sound","audio","beep","音量","提示音"],"inner":"<path d=\"M10.9 5.7L6.8 9.0H4.3a1.2 1.2 0 0 0-1.2 1.2v3.6a1.2 1.2 0 0 0 1.2 1.2h2.5l4.1 3.3a.85.85 0 0 0 1.38-.66V6.36a.85.85 0 0 0-1.38-.66Z\"/><path d=\"M15.4 8.9a4.4 4.4 0 0 1 0 6.2\"/><path d=\"M18.1 6.3a8.1 8.1 0 0 1 0 11.4\"/>"},{"name":"sparkles","labelZh":"场景氛围","labelEn":"Ambient Scene","category":"lighting","categoryZh":"照明与场景","featured":false,"keywords":["scene","magic","auto","场景","氛围"],"inner":"<path d=\"M10.8 3.2c.55 3.65 1.55 4.65 5.2 5.2-3.65.55-4.65 1.55-5.2 5.2-.55-3.65-1.55-4.65-5.2-5.2 3.65-.55 4.65-1.55 5.2-5.2Z\"/><path d=\"M17.8 14.0c.32 1.75.85 2.28 2.6 2.6-1.75.32-2.28.85-2.6 2.6-.32-1.75-.85-2.28-2.6-2.6 1.75-.32 2.28-.85 2.6-2.6Z\" stroke-width=\"1.5\"/>"},{"name":"screen","labelZh":"面板屏显","labelEn":"Panel Display","category":"lighting","categoryZh":"照明与场景","featured":false,"keywords":["screen","display","led","屏显","屏幕"],"inner":"<rect x=\"3.4\" y=\"4.6\" width=\"17.2\" height=\"11.6\" rx=\"2.4\"/><path d=\"M12 16.2v3.2\"/><path d=\"M8.2 19.4h7.6\"/>"},{"name":"refresh","labelZh":"刷新同步","labelEn":"Refresh Sync","category":"controls","categoryZh":"交互与系统","featured":false,"keywords":["refresh","reload","sync","刷新","同步"],"inner":"<path d=\"M19.8 12a7.8 7.8 0 1 1-2.28-5.52L19.8 8.6\"/><path d=\"M19.8 4.0v4.6h-4.6\"/>"},{"name":"wifi","labelZh":"网络连接","labelEn":"Wi-Fi Signal","category":"controls","categoryZh":"交互与系统","featured":false,"keywords":["wifi","network","online","网络","信号"],"inner":"<path d=\"M3.57 8.64A12.6 12.6 0 0 1 20.43 8.64\"/><path d=\"M6.18 11.53A8.7 8.7 0 0 1 17.82 11.53\"/><path d=\"M8.79 14.43A4.8 4.8 0 0 1 15.21 14.43\"/><circle cx=\"12\" cy=\"18.0\" r=\"1.2\" fill=\"currentColor\" stroke=\"none\"/>"}];
+
+    const CATEGORIES = [
+      { id: "all", label: "全部", count: ICONS.length },
+      { id: "climate", label: "气候与风向", count: ICONS.filter(i => i.category === "climate").length },
+      { id: "lighting", label: "照明与场景", count: ICONS.filter(i => i.category === "lighting").length },
+      { id: "appliances", label: "家电与厨卫", count: ICONS.filter(i => i.category === "appliances").length },
+      { id: "navigation", label: "空间导航", count: ICONS.filter(i => i.category === "navigation").length },
+      { id: "controls", label: "交互与系统", count: ICONS.filter(i => i.category === "controls").length }
+    ];
+
+    const ACCENT_TOKENS = [
+      { name: "系统蓝 Blue", varName: "--accent-blue", light: "#007AFF", dark: "#3898FF" },
+      { name: "冷蓝 Cool", varName: "--accent-cool", light: "#0284C7", dark: "#38BDF8" },
+      { name: "暖橙 Heat", varName: "--accent-heat", light: "#E25312", dark: "#FB923C" },
+      { name: "琥珀 Amber", varName: "--accent-amber", light: "#DF8800", dark: "#FBBF24" },
+      { name: "青绿 Teal", varName: "--accent-teal", light: "#0D9488", dark: "#2DD4BF" },
+      { name: "柔绿 Green", varName: "--accent-green", light: "#169040", dark: "#4ADE80" },
+      { name: "睡眠紫 Sleep", varName: "--accent-sleep", light: "#5856D6", dark: "#A5B4FC" },
+      { name: "警戒红 Red", varName: "--accent-red", light: "#D92D20", dark: "#FCA5A5" }
+    ];
+
+    const GLASS_TOKENS = [
+      { name: "标准玻璃面", varName: "--lg-surface", desc: "设备卡片基底" },
+      { name: "增强玻璃面", varName: "--lg-surface-strong", desc: "胶囊与分组列表" },
+      { name: "胶囊高亮态", varName: "--lg-pill-active", desc: "分段选中与步进钮" },
+      { name: "悬浮底栏", varName: "--lg-tabbar", desc: "blur(32px) 重度雾化" },
+      { name: "弹性透镜", varName: "--lg-lens", desc: "Dock 滑动指示滑块" },
+      { name: "抽屉背景", varName: "--lg-sheet", desc: "解耦 ::before 模糊层" },
+      { name: "高光边框", varName: "--lg-border", desc: "双沿折光轮廓" },
+      { name: "深色遮罩", varName: "--backdrop-scrim", desc: "浮层景深暗化" }
+    ];
+
+    const RADII_TOKENS = [
+      { varName: "--radius-xs", val: "10px", label: "分段钮" },
+      { varName: "--radius-sm", val: "14px", label: "功能块" },
+      { varName: "--radius-md", val: "16px", label: "折叠区" },
+      { varName: "--radius-lg", val: "20px", label: "标准卡" },
+      { varName: "--radius-xl", val: "28px", label: "抽屉顶角" },
+      { varName: "--radius-pill", val: "999px", label: "胶囊全圆" }
+    ];
+
+    const Z_INDEX_TOKENS = [
+      { varName: "--z-ambient", val: "0", label: "环境柔光网格" },
+      { varName: "--z-base", val: "1", label: "主滚动内容层" },
+      { varName: "--z-tabbar", val: "30", label: "底部悬浮 Dock" },
+      { varName: "--z-subpage", val: "44", label: "二级浮窗子页" },
+      { varName: "--z-backdrop", val: "52", label: "抽屉景深遮罩" },
+      { varName: "--z-sheet", val: "60", label: "设备控制抽屉" },
+      { varName: "--z-modal", val: "70", label: "二次确认弹窗" },
+      { varName: "--z-toast", val: "75", label: "轻量反馈 Toast" }
+    ];
+
+    const ROOM_DEMOS = [
+      {
+        title: "Living Room 客厅",
+        meta: "25°C 湿度 48%",
+        tiles: [
+          { name: "客厅空调", state: "制冷 25°C", tone: "cool" },
+          { name: "客厅主灯", state: "亮度 78%", tone: "amber" }
+        ]
+      },
+      {
+        title: "Bedroom 卧室",
+        meta: "24°C 静音模式",
+        tiles: [
+          { name: "卧室净化器", state: "PM2.5 优", tone: "teal" },
+          { name: "床头阅读灯", state: "暖光 3000K", tone: "sleep" }
+        ]
+      },
+      {
+        title: "Kitchen 厨房",
+        meta: "26°C 运行正常",
+        tiles: [
+          { name: "智能洗碗机", state: "标准洗 42m", tone: "cool" },
+          { name: "厨房顶灯", state: "白光 5200K", tone: "amber" }
+        ]
+      }
+    ];
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      const text = document.getElementById("toastText");
+      text.textContent = msg;
+      toast.classList.add("show");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    async function copyText(str, label) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(str);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = str;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        }
+        showToast(label);
+      } catch {
+        showToast(label);
+      }
+    }
+
+    function buildStandaloneSvg(icon) {
+      return '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">' + icon.inner + '</svg>';
+    }
+
+    // Theme Switcher
+    document.querySelectorAll("[data-theme-set]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const next = btn.getAttribute("data-theme-set");
+        document.documentElement.setAttribute("data-theme", next);
+        document.querySelectorAll("[data-theme-set]").forEach(b => b.classList.toggle("active", b === btn));
+        showToast(next === "dark" ? "已切换至深色液态玻璃模式" : "已切换至浅色液态玻璃模式");
+      });
+    });
+
+    // Render Tokens
+    function renderTokens() {
+      const accentEl = document.getElementById("accentSwatches");
+      accentEl.innerHTML = ACCENT_TOKENS.map(t => `
+        <button type="button" class="swatch-btn" data-copy-var="${t.varName}">
+          <div class="swatch-chip" style="background: var(${t.varName});"></div>
+          <div class="swatch-meta">
+            <span class="swatch-name">${t.name}</span>
+            <span class="swatch-var">${t.varName}</span>
+            <span class="swatch-val">Light ${t.light} / Dark ${t.dark}</span>
+          </div>
+        </button>
+      `).join("");
+
+      const glassEl = document.getElementById("glassSwatches");
+      glassEl.innerHTML = GLASS_TOKENS.map(t => `
+        <button type="button" class="swatch-btn" data-copy-var="${t.varName}">
+          <div class="swatch-chip glass-demo">
+            <div class="swatch-glass-overlay" style="background: var(${t.varName});"></div>
+          </div>
+          <div class="swatch-meta">
+            <span class="swatch-name">${t.name}</span>
+            <span class="swatch-var">${t.varName}</span>
+            <span class="swatch-val">${t.desc}</span>
+          </div>
+        </button>
+      `).join("");
+
+      const radiiEl = document.getElementById("radiiGrid");
+      radiiEl.innerHTML = RADII_TOKENS.map(r => `
+        <button type="button" class="radius-sample" style="border-radius: ${r.val};" data-copy-var="${r.varName}">
+          <strong style="font-size: 13px;">${r.val}</strong>
+          <span style="font-size: 11px; color: var(--ink-secondary);">${r.label}</span>
+          <span class="swatch-var">${r.varName}</span>
+        </button>
+      `).join("");
+
+      const zEl = document.getElementById("zIndexList");
+      zEl.innerHTML = Z_INDEX_TOKENS.map(z => `
+        <button type="button" class="z-row" data-copy-var="${z.varName}">
+          <span style="font-weight: 660; color: var(--ink-primary);">${z.label}</span>
+          <span style="display: inline-flex; align-items: center; gap: 8px;">
+            <span class="swatch-var">${z.varName}</span>
+            <span class="z-badge">z ${z.val}</span>
+          </span>
+        </button>
+      `).join("");
+
+      document.querySelectorAll("[data-copy-var]").forEach(el => {
+        el.addEventListener("click", () => {
+          const v = el.getAttribute("data-copy-var");
+          copyText("var(" + v + ")", "已复制 " + v);
+        });
+      });
+    }
+
+    // Render Featured 7 + Full 64 Icons Browser
+    let activeCat = "all";
+    let searchQuery = "";
+
+    function renderFeaturedIcons() {
+      const container = document.getElementById("featuredIconsGrid");
+      const featured = ICONS.filter(i => i.featured);
+      container.innerHTML = featured.map(icon => {
+        const tone = icon.name === "auxHeat" ? "is-heat" : icon.name === "naturalWind" ? "is-teal" : "";
+        return `
+          <button type="button" class="featured-icon-btn ${tone}" data-copy-icon="${icon.name}" title="点击复制 ${icon.name} SVG">
+            <svg class="svg-icon xl" viewBox="0 0 24 24" aria-hidden="true">${icon.inner}</svg>
+            <span class="featured-lbl">${icon.labelZh}</span>
+            <span class="featured-key">${icon.name}</span>
+          </button>
+        `;
+      }).join("");
+      container.querySelectorAll("[data-copy-icon]").forEach(bindIconCopy);
+    }
+
+    function bindIconCopy(btn) {
+      btn.addEventListener("click", () => {
+        const name = btn.getAttribute("data-copy-icon");
+        const icon = ICONS.find(i => i.name === name);
+        if (!icon) return;
+        copyText(buildStandaloneSvg(icon), "已复制 " + icon.name + " SVG 代码");
+      });
+    }
+
+    function renderCategoryPills() {
+      const wrap = document.getElementById("iconCatPills");
+      wrap.innerHTML = CATEGORIES.map(cat => `
+        <button type="button" class="cat-pill ${cat.id === activeCat ? "active" : ""}" data-cat="${cat.id}" role="tab" aria-selected="${cat.id === activeCat}">
+          <span>${cat.label}</span>
+          <span style="opacity: 0.72; font-size: 11px;">${cat.count}</span>
+        </button>
+      `).join("");
+      wrap.querySelectorAll("[data-cat]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCat = btn.getAttribute("data-cat");
+          renderCategoryPills();
+          renderIconsGrid();
+        });
+      });
+    }
+
+    function renderIconsGrid() {
+      const grid = document.getElementById("allIconsGrid");
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = ICONS.filter(icon => {
+        if (activeCat !== "all" && icon.category !== activeCat) return false;
+        if (!q) return true;
+        return (
+          icon.name.toLowerCase().includes(q) ||
+          icon.labelZh.toLowerCase().includes(q) ||
+          icon.labelEn.toLowerCase().includes(q) ||
+          icon.keywords.some(k => k.toLowerCase().includes(q))
+        );
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = '<div class="icon-empty" style="grid-column: 1 / -1;">未找到匹配的图标，请尝试其他中英文关键词</div>';
+        return;
+      }
+
+      grid.innerHTML = filtered.map(icon => `
+        <button type="button" class="icon-tile ${icon.featured ? "is-featured" : ""}" data-copy-icon="${icon.name}" data-icon-name="${icon.name}" title="点击复制 ${icon.name} SVG 代码">
+          <svg class="svg-icon lg" viewBox="0 0 24 24" aria-hidden="true">${icon.inner}</svg>
+          <span class="icon-tile-zh">${icon.labelZh}</span>
+          <span class="icon-tile-key">${icon.name}</span>
+        </button>
+      `).join("");
+      grid.querySelectorAll("[data-copy-icon]").forEach(bindIconCopy);
+    }
+
+    document.getElementById("iconSearchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderIconsGrid();
+    });
+
+    // Live LiquidRange Controller
+    function attachLiquidRange(el, min, max, step, initial, onChange) {
+      let current = initial;
+      let pointerId = null;
+
+      function snap(raw) {
+        const clamped = Math.max(min, Math.min(max, raw));
+        const snapped = min + Math.round((clamped - min) / step) * step;
+        return Math.max(min, Math.min(max, Number(snapped.toFixed(4))));
+      }
+      function update(val) {
+        current = snap(val);
+        const ratio = (current - min) / (max - min);
+        el.style.setProperty("--range-ratio", ratio.toFixed(4));
+        el.setAttribute("aria-valuenow", String(current));
+        onChange(current, ratio);
+      }
+      function fromX(clientX) {
+        const rect = el.getBoundingClientRect();
+        const usable = Math.max(1, rect.width - 24);
+        const ratio = Math.max(0, Math.min(1, (clientX - rect.left - 12) / usable));
+        return min + ratio * (max - min);
+      }
+
+      el.addEventListener("pointerdown", (e) => {
+        pointerId = e.pointerId;
+        el.classList.add("is-dragging");
+        try { el.setPointerCapture(e.pointerId); } catch {}
+        update(fromX(e.clientX));
+      });
+      el.addEventListener("pointermove", (e) => {
+        if (pointerId !== e.pointerId) return;
+        update(fromX(e.clientX));
+      });
+      const stopDrag = (e) => {
+        if (pointerId !== e.pointerId) return;
+        pointerId = null;
+        el.classList.remove("is-dragging");
+        try { if (el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId); } catch {}
+      };
+      el.addEventListener("pointerup", stopDrag);
+      el.addEventListener("pointercancel", stopDrag);
+      el.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === "ArrowUp") { e.preventDefault(); update(current + step); }
+        else if (e.key === "ArrowLeft" || e.key === "ArrowDown") { e.preventDefault(); update(current - step); }
+      });
+
+      update(initial);
+    }
+
+    function updateCurtainVisual(pct) {
+      document.getElementById("curtainPctReadout").textContent = pct + "%";
+      document.getElementById("curtainStatusText").textContent = pct === 0 ? "已完全关闭" : pct === 100 ? "已完全开启" : "已开启 " + pct + "%";
+      const r = 15.6;
+      const c = 2 * Math.PI * r;
+      const arc = document.getElementById("curtainRingArc");
+      arc.setAttribute("stroke-dasharray", c.toFixed(2));
+      arc.setAttribute("stroke-dashoffset", (c * (1 - pct / 100)).toFixed(2));
+
+      const clothW = Math.max(2.8, 15.6 * (1 - pct / 100) + 2.8 * (pct / 100));
+      const leftX = 19.8 - clothW;
+      const pleat1 = leftX + clothW * 0.34;
+      const pleat2 = leftX + clothW * 0.67;
+      let pleats = "";
+      if (clothW > 6.4) {
+        pleats = '<line x1="' + pleat1.toFixed(2) + '" y1="6.7" x2="' + pleat1.toFixed(2) + '" y2="18.5" stroke-width="1.25" opacity="0.56"/>' +
+                 '<line x1="' + pleat2.toFixed(2) + '" y1="6.7" x2="' + pleat2.toFixed(2) + '" y2="18.5" stroke-width="1.25" opacity="0.56"/>';
+      } else if (clothW > 4.2) {
+        const mid = leftX + clothW * 0.5;
+        pleats = '<line x1="' + mid.toFixed(2) + '" y1="6.7" x2="' + mid.toFixed(2) + '" y2="18.5" stroke-width="1.25" opacity="0.56"/>';
+      }
+      document.getElementById("liveCurtainSvg").innerHTML =
+        '<g stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" fill="none">' +
+        '<path d="M3.0 4.4h18.0"/>' +
+        '<rect x="4.2" y="6.6" width="15.6" height="12.8" rx="1.8" opacity="0.24" stroke-width="1.4"/>' +
+        '<rect x="' + leftX.toFixed(2) + '" y="5.5" width="' + clothW.toFixed(2) + '" height="14.2" rx="1.3" fill="currentColor" fill-opacity="0.2" stroke-width="1.65"/>' +
+        pleats +
+        '</g>';
+    }
+
+    attachLiquidRange(document.getElementById("curtainSlider"), 0, 100, 1, 65, (val) => updateCurtainVisual(val));
+    attachLiquidRange(document.getElementById("kelvinSlider"), 2700, 6500, 100, 4000, (val, ratio) => {
+      document.getElementById("kelvinReadout").textContent = val + "K";
+      const r = Math.round(255 - ratio * 35);
+      const g = Math.round(167 + ratio * 71);
+      const b = Math.round(59 + ratio * 196);
+      const orb = document.getElementById("kelvinOrb");
+      orb.style.background = "rgb(" + r + "," + g + "," + b + ")";
+      orb.style.boxShadow = "0 0 10px rgba(" + r + "," + g + "," + b + ",0.65)";
+    });
+
+    // IosSwitch Interactions
+    const switchLabels = {
+      1: ["已开启 暖白舒适照明", "已关闭 待机状态"],
+      2: ["已开启 导风板向上偏转", "已关闭 标准直吹送风"],
+      3: ["已开启 全屋静默守护", "已关闭 保持正常提示音"]
+    };
+    document.querySelectorAll("[data-demo-switch]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-demo-switch");
+        const next = btn.getAttribute("aria-checked") !== "true";
+        btn.setAttribute("aria-checked", String(next));
+        btn.classList.toggle("on", next);
+        document.getElementById("swSub" + id).textContent = next ? switchLabels[id][0] : switchLabels[id][1];
+      });
+    });
+
+    // CollapsibleSection Interaction
+    const colCard = document.getElementById("demoCollapsible");
+    const colBtn = document.getElementById("demoCollapsibleBtn");
+    const colPanel = document.getElementById("demoCollapsiblePanel");
+    colBtn.addEventListener("click", () => {
+      const open = !colCard.classList.contains("is-open");
+      colCard.classList.toggle("is-open", open);
+      colBtn.setAttribute("aria-expanded", String(open));
+      colPanel.setAttribute("aria-hidden", String(!open));
+      colPanel.inert = !open;
+    });
+    document.getElementById("demoToastBtn").addEventListener("click", () => showToast("已切换夜间静音模式"));
+    document.getElementById("demoPrimaryCta").addEventListener("click", () => showToast("粘性 71px 底栏主操作已响应"));
+
+    // Cross-Slide Room Transition Demo
+    let activeRoomIdx = 0;
+    function renderRoomMarkup(idx) {
+      const room = ROOM_DEMOS[idx];
+      return `
+        <div class="cs-room-head">
+          <span class="cs-room-title">${room.title}</span>
+          <span class="cs-room-meta">${room.meta}</span>
+        </div>
+        <div class="cs-mini-grid">
+          ${room.tiles.map(t => `
+            <div class="cs-mini-tile">
+              <span class="icon-disc sm ${t.tone}" style="width: 30px; height: 30px;">
+                <svg class="svg-icon xs" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/></svg>
+              </span>
+              <div style="min-width: 0;">
+                <div style="font-size: 12.5px; font-weight: 700; color: var(--ink-primary);">${t.name}</div>
+                <div style="font-size: 11px; color: var(--ink-secondary);">${t.state}</div>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    const csStage = document.getElementById("crossSlideStage");
+    const csActivePane = document.getElementById("csActivePane");
+    csActivePane.innerHTML = renderRoomMarkup(0);
+
+    document.querySelectorAll("[data-room-idx]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const nextIdx = Number(btn.getAttribute("data-room-idx"));
+        if (nextIdx === activeRoomIdx) return;
+        const dir = nextIdx > activeRoomIdx ? "forward" : "backward";
+
+        // Cleanup previous exit panes
+        csStage.querySelectorAll(".is-exit").forEach(el => el.remove());
+
+        const exitPane = document.createElement("div");
+        exitPane.className = "cs-pane is-exit cs-out-" + dir;
+        exitPane.innerHTML = renderRoomMarkup(activeRoomIdx);
+        csStage.appendChild(exitPane);
+
+        activeRoomIdx = nextIdx;
+        document.getElementById("demoDockLens").style.setProperty("--active-idx", String(nextIdx));
+        document.querySelectorAll("[data-room-idx]").forEach(b => {
+          const isCur = Number(b.getAttribute("data-room-idx")) === nextIdx;
+          b.classList.toggle("active", isCur);
+          b.setAttribute("aria-selected", String(isCur));
+        });
+
+        csActivePane.className = "cs-pane";
+        csActivePane.innerHTML = renderRoomMarkup(nextIdx);
+        void csActivePane.offsetWidth;
+        csActivePane.className = "cs-pane cs-in-" + dir;
+
+        setTimeout(() => {
+          exitPane.remove();
+          csActivePane.className = "cs-pane";
+        }, 280);
+      });
+    });
+
+    // Foldable Duo Toggle
+    document.querySelectorAll("[data-duo-set]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const mode = btn.getAttribute("data-duo-set");
+        document.getElementById("duoStage").classList.toggle("is-single", mode === "single");
+        document.querySelectorAll("[data-duo-set]").forEach(b => b.classList.toggle("active", b === btn));
+      });
+    });
+
+    // Initial render
+    renderTokens();
+    renderFeaturedIcons();
+    renderCategoryPills();
+    renderIconsGrid();
+  </script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+/* ==========================================================================
+   Liquid Glass Home UI — Apple iOS 26 Design Tokens (Light & Dark Modes)
+   Zero External Dependencies | Space-Toggle Single-Source CSS Custom Properties
+   MIT License (c) 2026 fengqiaoba
+   ========================================================================== */
+
+:root {
+  /* Theme Mode Space-Toggle Flags (Light default) */
+  --l: initial;
+  --d: ;
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", sans-serif;
+
+  /* Safe Areas */
+  --safe-top: max(env(safe-area-inset-top, 0px), 16px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+  /* Z-Index Elevation Hierarchy */
+  --z-ambient: 0;
+  --z-base: 1;
+  --z-tabbar: 30;
+  --z-subpage: 44;
+  --z-backdrop: 52;
+  --z-sheet: 60;
+  --z-modal: 70;
+  --z-toast: 75;
+
+  /* Radii Scale */
+  --radius-xs: 10px;
+  --radius-sm: 14px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-duo-sheet: 30px;
+  --radius-pill: 999px;
+
+  /* Motion Curves & Durations (iOS 26 Spring & Cross-Slide) */
+  --ease-ios-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-ios-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-press: 140ms;
+  --dur-cross-slide: 260ms;
+  --dur-sheet-in: 340ms;
+  --dur-sheet-out: 260ms;
+  --dur-collapsible: 260ms;
+  --dur-dock-lens: 260ms;
+
+  /* Frosted Liquid Glass Backdrop Filters */
+  --lg-blur: blur(24px) saturate(185%);
+  --lg-blur-heavy: blur(32px) saturate(195%);
+
+  /* Background Canvas & Ambient Stage */
+  --stage-bg:
+    var(--l, radial-gradient(60% 50% at 22% 10%, rgba(255, 255, 255, 0.85) 0%, rgba(255, 255, 255, 0) 65%), radial-gradient(55% 48% at 82% 85%, rgba(203, 213, 225, 0.45) 0%, rgba(203, 213, 225, 0) 65%), linear-gradient(165deg, #E7EBF1 0%, #EFF1F5 50%, #E4E7EE 100%))
+    var(--d, radial-gradient(65% 50% at 24% 8%, rgba(148, 163, 184, 0.14) 0%, rgba(148, 163, 184, 0) 60%), linear-gradient(165deg, #090B0F 0%, #10131A 52%, #090B0F 100%));
+  --canvas-bg:
+    var(--l, radial-gradient(85% 45% at 86% 2%, rgba(255, 240, 218, 0.40) 0%, rgba(255, 240, 218, 0) 62%), radial-gradient(80% 52% at 12% 16%, rgba(214, 226, 242, 0.50) 0%, rgba(214, 226, 242, 0) 64%), radial-gradient(90% 50% at 50% 96%, rgba(220, 226, 236, 0.48) 0%, rgba(220, 226, 236, 0) 65%), linear-gradient(180deg, #E6EBF2 0%, #ECEFF4 46%, #E7EAEF 100%))
+    var(--d, radial-gradient(85% 44% at 82% 2%, rgba(212, 168, 120, 0.10) 0%, rgba(212, 168, 120, 0) 60%), radial-gradient(80% 50% at 14% 18%, rgba(120, 148, 196, 0.12) 0%, rgba(120, 148, 196, 0) 62%), linear-gradient(180deg, #0D1017 0%, #11151E 48%, #0B0D13 100%));
+
+  /* Optically Neutral Liquid Glass Surfaces */
+  --lg-surface:
+    var(--l, linear-gradient(155deg, rgba(255, 255, 255, 0.66) 0%, rgba(255, 255, 255, 0.36) 54%, rgba(255, 255, 255, 0.52) 100%))
+    var(--d, linear-gradient(155deg, rgba(255, 255, 255, 0.105) 0%, rgba(255, 255, 255, 0.045) 55%, rgba(255, 255, 255, 0.075) 100%));
+  --lg-surface-strong:
+    var(--l, linear-gradient(155deg, rgba(255, 255, 255, 0.80) 0%, rgba(255, 255, 255, 0.54) 55%, rgba(255, 255, 255, 0.72) 100%))
+    var(--d, linear-gradient(155deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.075) 55%, rgba(255, 255, 255, 0.11) 100%));
+  --lg-pill:
+    var(--l, linear-gradient(155deg, rgba(255, 255, 255, 0.70) 0%, rgba(255, 255, 255, 0.42) 100%))
+    var(--d, linear-gradient(155deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.05) 100%));
+  --lg-pill-active:
+    var(--l, linear-gradient(160deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 253, 0.88) 100%))
+    var(--d, linear-gradient(160deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.13) 100%));
+  --lg-tabbar:
+    var(--l, linear-gradient(180deg, rgba(255, 255, 255, 0.68) 0%, rgba(248, 250, 254, 0.50) 100%))
+    var(--d, linear-gradient(180deg, rgba(32, 36, 46, 0.72) 0%, rgba(20, 23, 30, 0.64) 100%));
+  --lg-lens:
+    var(--l, linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 244, 250, 0.76) 100%))
+    var(--d, linear-gradient(165deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.11) 100%));
+  --lg-sheet:
+    var(--l, linear-gradient(180deg, rgba(250, 251, 253, 0.92) 0%, rgba(244, 246, 250, 0.88) 100%))
+    var(--d, linear-gradient(180deg, rgba(24, 27, 35, 0.94) 0%, rgba(17, 20, 26, 0.92) 100%));
+
+  /* Specular Borders & Dual-Rim Bevel Shadows */
+  --lg-border: var(--l, rgba(255, 255, 255, 0.82)) var(--d, rgba(255, 255, 255, 0.16));
+  --lg-border-subtle: var(--l, rgba(15, 23, 42, 0.06)) var(--d, rgba(255, 255, 255, 0.09));
+  --lg-shadow:
+    var(--l, inset 0 1px 0 rgba(255, 255, 255, 0.98), inset 0.5px 0 0 rgba(255, 255, 255, 0.70), inset 0 -1px 1px rgba(15, 23, 42, 0.05), 0 4px 16px rgba(15, 23, 42, 0.055), 0 1px 2px rgba(15, 23, 42, 0.04))
+    var(--d, inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0.5px 0 0 rgba(255, 255, 255, 0.10), inset 0 -1px 1px rgba(0, 0, 0, 0.36), 0 8px 24px rgba(0, 0, 0, 0.34));
+  --lg-shadow-active:
+    var(--l, inset 0 1px 0 #FFFFFF, inset 0 -1px 1px rgba(15, 23, 42, 0.04), 0 6px 20px rgba(15, 23, 42, 0.075), 0 1px 3px rgba(15, 23, 42, 0.04))
+    var(--d, inset 0 1px 0 rgba(255, 255, 255, 0.30), inset 0 -1px 1px rgba(0, 0, 0, 0.32), 0 10px 28px rgba(0, 0, 0, 0.42));
+  --lg-shadow-tab:
+    var(--l, inset 0 1.5px 0 rgba(255, 255, 255, 0.98), inset 0 -1px 1.5px rgba(15, 23, 42, 0.07), 0 12px 32px rgba(15, 23, 42, 0.13), 0 2px 6px rgba(15, 23, 42, 0.06))
+    var(--d, inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 1.5px rgba(0, 0, 0, 0.45), 0 14px 36px rgba(0, 0, 0, 0.52));
+  --lg-lens-shadow:
+    var(--l, inset 0 1px 0 #FFFFFF, inset 0 -0.5px 1px rgba(15, 23, 42, 0.06), 0 2px 8px rgba(15, 23, 42, 0.09))
+    var(--d, inset 0 1px 0 rgba(255, 255, 255, 0.36), 0 3px 12px rgba(0, 0, 0, 0.30));
+  --calm-shadow:
+    var(--l, inset 0 1px 0 rgba(255, 255, 255, 0.88), 0 2px 10px rgba(15, 23, 42, 0.045), 0 1px 2px rgba(15, 23, 42, 0.03))
+    var(--d, inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 4px 14px rgba(0, 0, 0, 0.26));
+  --collapsible-shadow:
+    var(--l, inset 0 1px 0 rgba(255, 255, 255, 0.55))
+    var(--d, inset 0 1px 0 rgba(255, 255, 255, 0.08));
+
+  /* Ink & Neutral Control Surfaces */
+  --ink-primary: var(--l, #111622) var(--d, #F5F7FA);
+  --ink-secondary: var(--l, #475266) var(--d, #B0B8C8);
+  --ink-tertiary: var(--l, #647086) var(--d, #848EA2);
+  --divider: var(--l, rgba(15, 23, 42, 0.08)) var(--d, rgba(255, 255, 255, 0.09));
+  --control-track: var(--l, rgba(15, 23, 42, 0.065)) var(--d, rgba(255, 255, 255, 0.085));
+  --icon-well-off: var(--l, rgba(15, 23, 42, 0.068)) var(--d, rgba(255, 255, 255, 0.09));
+  --icon-ink-off: var(--l, #4E5A6E) var(--d, #B4BCCB);
+
+  /* Semantic Accents (Smart Home Climate, Lighting, Air, Energy & Safety) */
+  --accent-blue: var(--l, #007AFF) var(--d, #3898FF);
+  --accent-amber: var(--l, #DF8800) var(--d, #FBBF24);
+  --accent-amber-soft: var(--l, rgba(245, 158, 11, 0.15)) var(--d, rgba(251, 191, 36, 0.20));
+  --accent-cool: var(--l, #0284C7) var(--d, #38BDF8);
+  --accent-cool-soft: var(--l, rgba(14, 165, 233, 0.14)) var(--d, rgba(56, 189, 248, 0.19));
+  --accent-heat: var(--l, #E25312) var(--d, #FB923C);
+  --accent-heat-soft: var(--l, rgba(249, 115, 22, 0.14)) var(--d, rgba(251, 146, 60, 0.19));
+  --accent-sleep: var(--l, #5856D6) var(--d, #A5B4FC);
+  --accent-sleep-soft: var(--l, rgba(88, 86, 214, 0.13)) var(--d, rgba(129, 140, 248, 0.19));
+  --accent-teal: var(--l, #0D9488) var(--d, #2DD4BF);
+  --accent-teal-soft: var(--l, rgba(20, 184, 166, 0.14)) var(--d, rgba(45, 212, 191, 0.18));
+  --accent-green: var(--l, #169040) var(--d, #4ADE80);
+  --accent-green-soft: var(--l, rgba(22, 144, 64, 0.13)) var(--d, rgba(74, 222, 128, 0.17));
+  --accent-red: var(--l, #D92D20) var(--d, #FCA5A5);
+  --accent-red-soft: var(--l, rgba(217, 45, 32, 0.13)) var(--d, rgba(248, 113, 113, 0.22));
+  --dry-ink: var(--l, #0891B2) var(--d, #22D3EE);
+
+  /* Active Device Tile Semantic Glass Tints */
+  --tile-light-on-bg:
+    var(--l, linear-gradient(155deg, rgba(255, 254, 249, 0.90) 0%, rgba(255, 247, 226, 0.78) 100%))
+    var(--d, linear-gradient(155deg, rgba(251, 191, 36, 0.16) 0%, rgba(255, 255, 255, 0.07) 100%));
+  --tile-light-warm-bg:
+    var(--l, linear-gradient(155deg, rgba(255, 251, 241, 0.90) 0%, rgba(255, 238, 204, 0.78) 100%))
+    var(--d, linear-gradient(155deg, rgba(249, 150, 36, 0.20) 0%, rgba(255, 255, 255, 0.07) 100%));
+  --tile-cool-on-bg:
+    var(--l, linear-gradient(155deg, rgba(250, 253, 255, 0.90) 0%, rgba(235, 246, 255, 0.78) 100%))
+    var(--d, linear-gradient(155deg, rgba(56, 189, 248, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%));
+  --tile-heat-on-bg:
+    var(--l, linear-gradient(155deg, rgba(255, 252, 248, 0.90) 0%, rgba(255, 241, 228, 0.80) 100%))
+    var(--d, linear-gradient(155deg, rgba(251, 146, 60, 0.18) 0%, rgba(255, 255, 255, 0.06) 100%));
+  --tile-sleep-on-bg:
+    var(--l, linear-gradient(155deg, rgba(251, 251, 255, 0.90) 0%, rgba(240, 241, 255, 0.78) 100%))
+    var(--d, linear-gradient(155deg, rgba(129, 140, 248, 0.16) 0%, rgba(255, 255, 255, 0.06) 100%));
+  --tile-teal-on-bg:
+    var(--l, linear-gradient(155deg, rgba(250, 254, 253, 0.90) 0%, rgba(235, 250, 247, 0.76) 100%))
+    var(--d, linear-gradient(155deg, rgba(45, 212, 191, 0.14) 0%, rgba(255, 255, 255, 0.06) 100%));
+  --tile-alert-bg:
+    var(--l, linear-gradient(155deg, rgba(255, 247, 247, 0.94) 0%, rgba(254, 232, 232, 0.84) 100%))
+    var(--d, linear-gradient(155deg, rgba(239, 68, 68, 0.26) 0%, rgba(185, 28, 28, 0.16) 100%));
+
+  /* Controls & Feedback Surfaces */
+  --switch-off: var(--l, rgba(118, 128, 144, 0.28)) var(--d, rgba(255, 255, 255, 0.18));
+  --switch-on: var(--l, #34C759) var(--d, #30D158);
+  --backdrop-scrim: var(--l, rgba(15, 23, 42, 0.26)) var(--d, rgba(0, 0, 0, 0.56));
+  --toast-bg: var(--l, rgba(22, 26, 34, 0.88)) var(--d, rgba(244, 246, 250, 0.94));
+  --toast-ink: var(--l, #F8FAFC) var(--d, #111622);
+  --stepper-bg: var(--l, rgba(15, 23, 42, 0.058)) var(--d, rgba(255, 255, 255, 0.10));
+  --stepper-border: var(--l, rgba(255, 255, 255, 0.72)) var(--d, rgba(255, 255, 255, 0.14));
+  --stepper-shadow: var(--l, inset 0 1px 2px rgba(15, 23, 42, 0.055)) var(--d, inset 0 1px 2px rgba(0, 0, 0, 0.28));
+  --step-btn-bg:
+    var(--l, linear-gradient(160deg, rgba(255, 255, 255, 0.98) 0%, rgba(246, 249, 253, 0.92) 100%))
+    var(--d, linear-gradient(160deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.13) 100%));
+  --step-btn-ink: var(--l, #111622) var(--d, #F8FAFC);
+  --step-btn-shadow:
+    var(--l, inset 0 1px 0 #FFFFFF, 0 1.5px 4px rgba(15, 23, 42, 0.12), 0 0.5px 1px rgba(15, 23, 42, 0.08))
+    var(--d, inset 0 1px 0 rgba(255, 255, 255, 0.28), 0 2px 5px rgba(0, 0, 0, 0.34));
+  --curtain-ring-ink: var(--l, #0EA5E9) var(--d, #38BDF8);
+  --curtain-ring-full-ink: var(--l, #0284C7) var(--d, #38BDF8);
+  --curtain-partial-bg: var(--l, rgba(14, 165, 233, 0.13)) var(--d, rgba(56, 189, 248, 0.15));
+  --curtain-full-bg:
+    var(--l, linear-gradient(155deg, rgba(14, 165, 233, 0.22), rgba(2, 132, 199, 0.14)))
+    var(--d, linear-gradient(155deg, rgba(56, 189, 248, 0.24), rgba(2, 132, 199, 0.16)));
+  --curtain-full-shadow:
+    var(--l, inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 0 11px rgba(14, 165, 233, 0.34))
+    var(--d, inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 0 12px rgba(56, 189, 248, 0.38));
+
+  /* Foldable Dual-Screen (iPhone Duo) Layout Tokens */
+  --duo-width: 792px;
+  --duo-height: 860px;
+  --duo-pad-x: 18px;
+  --duo-hinge-gap: 28px;
+  --duo-dock-max-w: 420px;
+  --duo-sheet-max-w: 460px;
+  --duo-subpage-max-w: 560px;
+  --duo-crease-gradient:
+    var(--l, linear-gradient(90deg, rgba(15, 23, 42, 0) 0%, rgba(15, 23, 42, 0.022) 34%, rgba(15, 23, 42, 0.062) 48.2%, rgba(255, 255, 255, 0.56) 50%, rgba(15, 23, 42, 0.048) 51.8%, rgba(15, 23, 42, 0.018) 66%, rgba(15, 23, 42, 0) 100%))
+    var(--d, linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.14) 34%, rgba(0, 0, 0, 0.32) 48.2%, rgba(255, 255, 255, 0.11) 50%, rgba(0, 0, 0, 0.24) 51.8%, rgba(0, 0, 0, 0.10) 66%, rgba(0, 0, 0, 0) 100%));
+  --duo-sheet-shadow:
+    var(--l, inset 0 1px 0 rgba(255, 255, 255, 0.88), inset 0 -1px 1px rgba(15, 23, 42, 0.06), 0 28px 76px rgba(15, 23, 42, 0.24), 0 8px 24px rgba(15, 23, 42, 0.12))
+    var(--d, inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 1px rgba(0, 0, 0, 0.45), 0 32px 88px rgba(0, 0, 0, 0.62), 0 10px 28px rgba(0, 0, 0, 0.40));
+  --duo-dock-shadow:
+    var(--l, inset 0 1.5px 0 rgba(255, 255, 255, 0.98), inset 0 -1px 1.5px rgba(15, 23, 42, 0.07), 0 16px 40px rgba(15, 23, 42, 0.16), 0 4px 12px rgba(15, 23, 42, 0.08))
+    var(--d, inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 1.5px rgba(0, 0, 0, 0.48), 0 18px 44px rgba(0, 0, 0, 0.56), 0 4px 12px rgba(0, 0, 0, 0.36));
+}
+
+:root[data-theme="dark"] {
+  --l: ;
+  --d: initial;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --l: ;
+    --d: initial;
+  }
+}

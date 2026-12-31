@@ -1,0 +1,1259 @@
+{
+  "name": "liquid-glass-home-ui-icons",
+  "version": "1.0.0",
+  "count": 64,
+  "viewBox": "0 0 24 24",
+  "strokeWidth": 1.75,
+  "featuredCount": 7,
+  "categories": [
+    {
+      "id": "climate",
+      "labelZh": "气候与风向",
+      "labelEn": "Climate & Airflow",
+      "count": 14
+    },
+    {
+      "id": "lighting",
+      "labelZh": "照明与场景",
+      "labelEn": "Lighting & Scenes",
+      "count": 5
+    },
+    {
+      "id": "appliances",
+      "labelZh": "家电与厨卫",
+      "labelEn": "Appliances & Utility",
+      "count": 13
+    },
+    {
+      "id": "navigation",
+      "labelZh": "空间导航",
+      "labelEn": "Space Navigation",
+      "count": 10
+    },
+    {
+      "id": "controls",
+      "labelZh": "交互与系统",
+      "labelEn": "Controls & System",
+      "count": 22
+    }
+  ],
+  "icons": [
+    {
+      "name": "home",
+      "labelZh": "全屋首页",
+      "labelEn": "Home Overview",
+      "category": "navigation",
+      "categoryZh": "空间导航",
+      "categoryEn": "Space Navigation",
+      "featured": false,
+      "keywords": [
+        "home",
+        "house",
+        "dock",
+        "首页",
+        "全屋"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/home.svg"
+    },
+    {
+      "name": "sofa",
+      "labelZh": "客厅起居",
+      "labelEn": "Living Room Sofa",
+      "category": "navigation",
+      "categoryZh": "空间导航",
+      "categoryEn": "Space Navigation",
+      "featured": false,
+      "keywords": [
+        "living",
+        "lounge",
+        "dock",
+        "客厅",
+        "沙发"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/sofa.svg"
+    },
+    {
+      "name": "bed",
+      "labelZh": "卧室空间",
+      "labelEn": "Bedroom",
+      "category": "navigation",
+      "categoryZh": "空间导航",
+      "categoryEn": "Space Navigation",
+      "featured": false,
+      "keywords": [
+        "bedroom",
+        "rest",
+        "dock",
+        "卧室",
+        "床"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/bed.svg"
+    },
+    {
+      "name": "kitchen",
+      "labelZh": "厨卫空间",
+      "labelEn": "Kitchen & Bath",
+      "category": "navigation",
+      "categoryZh": "空间导航",
+      "categoryEn": "Space Navigation",
+      "featured": false,
+      "keywords": [
+        "kitchen",
+        "bath",
+        "water",
+        "厨卫",
+        "卫浴"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/kitchen.svg"
+    },
+    {
+      "name": "balcony",
+      "labelZh": "玄关阳台",
+      "labelEn": "Entry & Balcony",
+      "category": "navigation",
+      "categoryZh": "空间导航",
+      "categoryEn": "Space Navigation",
+      "featured": false,
+      "keywords": [
+        "balcony",
+        "window",
+        "entry",
+        "阳台",
+        "玄关"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/balcony.svg"
+    },
+    {
+      "name": "snowflake",
+      "labelZh": "制冷雪花",
+      "labelEn": "Cooling Snowflake",
+      "category": "climate",
+      "categoryZh": "气候与风向",
+      "categoryEn": "Climate & Airflow",
+      "featured": false,
+      "keywords": [
+        "cool",
+        "ac",
+        "cold",
+        "制冷",
+        "空调"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/snowflake.svg"
+    },
+    {
+      "name": "sun",
+      "labelZh": "制热阳光",
+      "labelEn": "Heating Sun",
+      "category": "climate",
+      "categoryZh": "气候与风向",
+      "categoryEn": "Climate & Airflow",
+      "featured": false,
+      "keywords": [
+        "heat",
+        "warm",
+        "solar",
+        "制热",
+        "暖阳"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/sun.svg"
+    },
+    {
+      "name": "fan",
+      "labelZh": "循环风扇",
+      "labelEn": "Circulation Fan",
+      "category": "climate",
+      "categoryZh": "气候与风向",
+      "categoryEn": "Climate & Airflow",
+      "featured": false,
+      "keywords": [
+        "fan",
+        "wind",
+        "air",
+        "风扇",
+        "送风"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/fan.svg"
+    },
+    {
+      "name": "purifier",
+      "labelZh": "空气净化器",
+      "labelEn": "Air Purifier",
+      "category": "climate",
+      "categoryZh": "气候与风向",
+      "categoryEn": "Climate & Airflow",
+      "featured": false,
+      "keywords": [
+        "air",
+        "pm25",
+        "filter",
+        "净化器",
+        "新风"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/purifier.svg"
+    },
+    {
+      "name": "robot",
+      "labelZh": "扫拖机器人",
+      "labelEn": "LIDAR Robot Vacuum",
+      "category": "appliances",
+      "categoryZh": "家电与厨卫",
+      "categoryEn": "Appliances & Utility",
+      "featured": false,
+      "keywords": [
+        "vacuum",
+        "clean",
+        "floor",
+        "扫地机",
+        "机器人"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/robot.svg"
+    },
+    {
+      "name": "fridge",
+      "labelZh": "智能冰箱",
+      "labelEn": "Smart Refrigerator",
+      "category": "appliances",
+      "categoryZh": "家电与厨卫",
+      "categoryEn": "Appliances & Utility",
+      "featured": false,
+      "keywords": [
+        "fridge",
+        "cold",
+        "kitchen",
+        "冰箱",
+        "冷藏"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/fridge.svg"
+    },
+    {
+      "name": "flame",
+      "labelZh": "燃气热水",
+      "labelEn": "Water Heater Flame",
+      "category": "appliances",
+      "categoryZh": "家电与厨卫",
+      "categoryEn": "Appliances & Utility",
+      "featured": false,
+      "keywords": [
+        "water",
+        "heater",
+        "gas",
+        "热水器",
+        "火焰"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/flame.svg"
+    },
+    {
+      "name": "washer",
+      "labelZh": "滚筒洗衣机",
+      "labelEn": "Front-Load Washer",
+      "category": "appliances",
+      "categoryZh": "家电与厨卫",
+      "categoryEn": "Appliances & Utility",
+      "featured": false,
+      "keywords": [
+        "laundry",
+        "wash",
+        "drum",
+        "洗衣机",
+        "洗涤"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/washer.svg"
+    },
+    {
+      "name": "dishwasher",
+      "labelZh": "智能洗碗机",
+      "labelEn": "Smart Dishwasher",
+      "category": "appliances",
+      "categoryZh": "家电与厨卫",
+      "categoryEn": "Appliances & Utility",
+      "featured": false,
+      "keywords": [
+        "dish",
+        "kitchen",
+        "spray",
+        "洗碗机",
+        "餐具"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/dishwasher.svg"
+    },
+    {
+      "name": "hood",
+      "labelZh": "抽油烟机",
+      "labelEn": "Range Hood",
+      "category": "appliances",
+      "categoryZh": "家电与厨卫",
+      "categoryEn": "Appliances & Utility",
+      "featured": false,
+      "keywords": [
+        "kitchen",
+        "smoke",
+        "exhaust",
+        "油烟机",
+        "烟机"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/hood.svg"
+    },
+    {
+      "name": "bathHeater",
+      "labelZh": "天花浴霸",
+      "labelEn": "Ceiling Bath Heater",
+      "category": "appliances",
+      "categoryZh": "家电与厨卫",
+      "categoryEn": "Appliances & Utility",
+      "featured": false,
+      "keywords": [
+        "bath",
+        "warm",
+        "ceiling",
+        "浴霸",
+        "卫浴"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/bathHeater.svg"
+    },
+    {
+      "name": "claw",
+      "labelZh": "机械抓夹",
+      "labelEn": "Mechanical Claw Gantry",
+      "category": "appliances",
+      "categoryZh": "家电与厨卫",
+      "categoryEn": "Appliances & Utility",
+      "featured": false,
+      "keywords": [
+        "claw",
+        "gantry",
+        "arcade",
+        "抓夹",
+        "娱乐"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/claw.svg"
+    },
+    {
+      "name": "curtain",
+      "labelZh": "电动窗帘",
+      "labelEn": "Motorized Curtain",
+      "category": "appliances",
+      "categoryZh": "家电与厨卫",
+      "categoryEn": "Appliances & Utility",
+      "featured": false,
+      "keywords": [
+        "curtain",
+        "shade",
+        "blind",
+        "窗帘",
+        "遮阳"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/curtain.svg"
+    },
+    {
+      "name": "hanger",
+      "labelZh": "智能晾衣架",
+      "labelEn": "Smart Drying Rack",
+      "category": "appliances",
+      "categoryZh": "家电与厨卫",
+      "categoryEn": "Appliances & Utility",
+      "featured": false,
+      "keywords": [
+        "airer",
+        "clothes",
+        "balcony",
+        "晾衣架",
+        "阳台"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/hanger.svg"
+    },
+    {
+      "name": "speaker",
+      "labelZh": "智能音箱",
+      "labelEn": "Smart Speaker",
+      "category": "appliances",
+      "categoryZh": "家电与厨卫",
+      "categoryEn": "Appliances & Utility",
+      "featured": false,
+      "keywords": [
+        "audio",
+        "music",
+        "voice",
+        "音箱",
+        "语音"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/speaker.svg"
+    },
+    {
+      "name": "lock",
+      "labelZh": "智能门锁",
+      "labelEn": "Smart Door Lock",
+      "category": "appliances",
+      "categoryZh": "家电与厨卫",
+      "categoryEn": "Appliances & Utility",
+      "featured": false,
+      "keywords": [
+        "security",
+        "door",
+        "entry",
+        "门锁",
+        "安防"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/lock.svg"
+    },
+    {
+      "name": "bulb",
+      "labelZh": "智能照明",
+      "labelEn": "Smart Light Bulb",
+      "category": "lighting",
+      "categoryZh": "照明与场景",
+      "categoryEn": "Lighting & Scenes",
+      "featured": false,
+      "keywords": [
+        "light",
+        "lamp",
+        "dimmer",
+        "灯光",
+        "照明"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/bulb.svg"
+    },
+    {
+      "name": "droplet",
+      "labelZh": "除湿水滴",
+      "labelEn": "Dehumidify Droplet",
+      "category": "climate",
+      "categoryZh": "气候与风向",
+      "categoryEn": "Climate & Airflow",
+      "featured": false,
+      "keywords": [
+        "dry",
+        "humidity",
+        "water",
+        "除湿",
+        "湿度"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/droplet.svg"
+    },
+    {
+      "name": "wind",
+      "labelZh": "气流风速",
+      "labelEn": "Airflow Wind",
+      "category": "climate",
+      "categoryZh": "气候与风向",
+      "categoryEn": "Climate & Airflow",
+      "featured": false,
+      "keywords": [
+        "wind",
+        "breeze",
+        "speed",
+        "风速",
+        "送风"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/wind.svg"
+    },
+    {
+      "name": "smartBed",
+      "labelZh": "电动智能床",
+      "labelEn": "Adjustable Smart Bed",
+      "category": "appliances",
+      "categoryZh": "家电与厨卫",
+      "categoryEn": "Appliances & Utility",
+      "featured": false,
+      "keywords": [
+        "bed",
+        "zero-g",
+        "sleep",
+        "智能床",
+        "零重力"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/smartBed.svg"
+    },
+    {
+      "name": "gear",
+      "labelZh": "系统设置",
+      "labelEn": "Settings Gear",
+      "category": "controls",
+      "categoryZh": "交互与系统",
+      "categoryEn": "Controls & System",
+      "featured": false,
+      "keywords": [
+        "settings",
+        "config",
+        "gear",
+        "设置",
+        "配置"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/gear.svg"
+    },
+    {
+      "name": "back",
+      "labelZh": "返回上一页",
+      "labelEn": "Navigate Back",
+      "category": "navigation",
+      "categoryZh": "空间导航",
+      "categoryEn": "Space Navigation",
+      "featured": false,
+      "keywords": [
+        "back",
+        "left",
+        "chevron",
+        "返回",
+        "后退"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/back.svg"
+    },
+    {
+      "name": "chevron",
+      "labelZh": "进入详情",
+      "labelEn": "Chevron Forward",
+      "category": "navigation",
+      "categoryZh": "空间导航",
+      "categoryEn": "Space Navigation",
+      "featured": false,
+      "keywords": [
+        "next",
+        "right",
+        "detail",
+        "详情",
+        "箭头"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/chevron.svg"
+    },
+    {
+      "name": "chevronDown",
+      "labelZh": "展开折叠",
+      "labelEn": "Chevron Down",
+      "category": "navigation",
+      "categoryZh": "空间导航",
+      "categoryEn": "Space Navigation",
+      "featured": false,
+      "keywords": [
+        "expand",
+        "collapse",
+        "down",
+        "展开",
+        "折叠"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/chevronDown.svg"
+    },
+    {
+      "name": "close",
+      "labelZh": "关闭浮层",
+      "labelEn": "Close Dismiss",
+      "category": "controls",
+      "categoryZh": "交互与系统",
+      "categoryEn": "Controls & System",
+      "featured": false,
+      "keywords": [
+        "close",
+        "cancel",
+        "x",
+        "关闭",
+        "取消"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/close.svg"
+    },
+    {
+      "name": "power",
+      "labelZh": "电源开关",
+      "labelEn": "Power Toggle",
+      "category": "controls",
+      "categoryZh": "交互与系统",
+      "categoryEn": "Controls & System",
+      "featured": false,
+      "keywords": [
+        "power",
+        "on",
+        "off",
+        "电源",
+        "开关"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/power.svg"
+    },
+    {
+      "name": "play",
+      "labelZh": "开始运行",
+      "labelEn": "Play Start",
+      "category": "controls",
+      "categoryZh": "交互与系统",
+      "categoryEn": "Controls & System",
+      "featured": false,
+      "keywords": [
+        "play",
+        "start",
+        "run",
+        "开始",
+        "启动"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/play.svg"
+    },
+    {
+      "name": "pause",
+      "labelZh": "暂停任务",
+      "labelEn": "Pause",
+      "category": "controls",
+      "categoryZh": "交互与系统",
+      "categoryEn": "Controls & System",
+      "featured": false,
+      "keywords": [
+        "pause",
+        "hold",
+        "wait",
+        "暂停",
+        "挂起"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/pause.svg"
+    },
+    {
+      "name": "stop",
+      "labelZh": "停止结束",
+      "labelEn": "Stop",
+      "category": "controls",
+      "categoryZh": "交互与系统",
+      "categoryEn": "Controls & System",
+      "featured": false,
+      "keywords": [
+        "stop",
+        "end",
+        "halt",
+        "停止",
+        "结束"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/stop.svg"
+    },
+    {
+      "name": "minus",
+      "labelZh": "数值递减",
+      "labelEn": "Decrement Minus",
+      "category": "controls",
+      "categoryZh": "交互与系统",
+      "categoryEn": "Controls & System",
+      "featured": false,
+      "keywords": [
+        "minus",
+        "decrease",
+        "stepper",
+        "减少",
+        "步进"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/minus.svg"
+    },
+    {
+      "name": "plus",
+      "labelZh": "数值递增",
+      "labelEn": "Increment Plus",
+      "category": "controls",
+      "categoryZh": "交互与系统",
+      "categoryEn": "Controls & System",
+      "featured": false,
+      "keywords": [
+        "plus",
+        "add",
+        "stepper",
+        "增加",
+        "步进"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/plus.svg"
+    },
+    {
+      "name": "arrowUp",
+      "labelZh": "上升展开",
+      "labelEn": "Move Up",
+      "category": "controls",
+      "categoryZh": "交互与系统",
+      "categoryEn": "Controls & System",
+      "featured": false,
+      "keywords": [
+        "up",
+        "raise",
+        "arrow",
+        "上升",
+        "向上"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/arrowUp.svg"
+    },
+    {
+      "name": "arrowDown",
+      "labelZh": "下降收起",
+      "labelEn": "Move Down",
+      "category": "controls",
+      "categoryZh": "交互与系统",
+      "categoryEn": "Controls & System",
+      "featured": false,
+      "keywords": [
+        "down",
+        "lower",
+        "arrow",
+        "下降",
+        "向下"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/arrowDown.svg"
+    },
+    {
+      "name": "check",
+      "labelZh": "确认选中",
+      "labelEn": "Checkmark",
+      "category": "controls",
+      "categoryZh": "交互与系统",
+      "categoryEn": "Controls & System",
+      "featured": false,
+      "keywords": [
+        "check",
+        "done",
+        "ok",
+        "确认",
+        "选中"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/check.svg"
+    },
+    {
+      "name": "checkCircle",
+      "labelZh": "状态正常",
+      "labelEn": "Status Verified",
+      "category": "controls",
+      "categoryZh": "交互与系统",
+      "categoryEn": "Controls & System",
+      "featured": false,
+      "keywords": [
+        "verified",
+        "ok",
+        "circle",
+        "正常",
+        "完成"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/checkCircle.svg"
+    },
+    {
+      "name": "sliders",
+      "labelZh": "参数调节",
+      "labelEn": "Parameter Sliders",
+      "category": "controls",
+      "categoryZh": "交互与系统",
+      "categoryEn": "Controls & System",
+      "featured": false,
+      "keywords": [
+        "tune",
+        "adjust",
+        "filter",
+        "调节",
+        "参数"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/sliders.svg"
+    },
+    {
+      "name": "log",
+      "labelZh": "智能日志",
+      "labelEn": "Activity Log",
+      "category": "controls",
+      "categoryZh": "交互与系统",
+      "categoryEn": "Controls & System",
+      "featured": false,
+      "keywords": [
+        "log",
+        "history",
+        "timeline",
+        "日志",
+        "记录"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/log.svg"
+    },
+    {
+      "name": "trash",
+      "labelZh": "清除删除",
+      "labelEn": "Delete Trash",
+      "category": "controls",
+      "categoryZh": "交互与系统",
+      "categoryEn": "Controls & System",
+      "featured": false,
+      "keywords": [
+        "delete",
+        "remove",
+        "clear",
+        "删除",
+        "清理"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/trash.svg"
+    },
+    {
+      "name": "moon",
+      "labelZh": "夜间睡眠",
+      "labelEn": "Night Sleep Mode",
+      "category": "lighting",
+      "categoryZh": "照明与场景",
+      "categoryEn": "Lighting & Scenes",
+      "featured": false,
+      "keywords": [
+        "night",
+        "sleep",
+        "dark",
+        "夜间",
+        "睡眠"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/moon.svg"
+    },
+    {
+      "name": "doorOut",
+      "labelZh": "外出离家",
+      "labelEn": "Away Mode Door",
+      "category": "navigation",
+      "categoryZh": "空间导航",
+      "categoryEn": "Space Navigation",
+      "featured": false,
+      "keywords": [
+        "away",
+        "exit",
+        "door",
+        "离家",
+        "外出"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/doorOut.svg"
+    },
+    {
+      "name": "personOut",
+      "labelZh": "成员离开",
+      "labelEn": "Member Departure",
+      "category": "navigation",
+      "categoryZh": "空间导航",
+      "categoryEn": "Space Navigation",
+      "featured": false,
+      "keywords": [
+        "leave",
+        "person",
+        "away",
+        "离开",
+        "出行"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/personOut.svg"
+    },
+    {
+      "name": "shield",
+      "labelZh": "安全守护",
+      "labelEn": "Security Shield",
+      "category": "controls",
+      "categoryZh": "交互与系统",
+      "categoryEn": "Controls & System",
+      "featured": false,
+      "keywords": [
+        "shield",
+        "safe",
+        "guard",
+        "安全",
+        "守护"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/shield.svg"
+    },
+    {
+      "name": "bellOff",
+      "labelZh": "勿扰静音",
+      "labelEn": "Mute Notifications",
+      "category": "controls",
+      "categoryZh": "交互与系统",
+      "categoryEn": "Controls & System",
+      "featured": false,
+      "keywords": [
+        "mute",
+        "dnd",
+        "bell",
+        "勿扰",
+        "静默"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/bellOff.svg"
+    },
+    {
+      "name": "alert",
+      "labelZh": "异常告警",
+      "labelEn": "Alert Warning",
+      "category": "controls",
+      "categoryZh": "交互与系统",
+      "categoryEn": "Controls & System",
+      "featured": false,
+      "keywords": [
+        "warning",
+        "error",
+        "alert",
+        "告警",
+        "提示"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/alert.svg"
+    },
+    {
+      "name": "autoMode",
+      "labelZh": "自动温控",
+      "labelEn": "Auto Climate Mode",
+      "category": "climate",
+      "categoryZh": "气候与风向",
+      "categoryEn": "Climate & Airflow",
+      "featured": false,
+      "keywords": [
+        "auto",
+        "ai",
+        "smart",
+        "自动",
+        "托管"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/autoMode.svg"
+    },
+    {
+      "name": "swingV",
+      "labelZh": "上下扫风",
+      "labelEn": "Vertical Airflow Swing",
+      "category": "climate",
+      "categoryZh": "气候与风向",
+      "categoryEn": "Climate & Airflow",
+      "featured": true,
+      "keywords": [
+        "swing",
+        "vertical",
+        "ac",
+        "上下扫风",
+        "扫风"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/swingV.svg"
+    },
+    {
+      "name": "swingH",
+      "labelZh": "左右扫风",
+      "labelEn": "Horizontal Airflow Swing",
+      "category": "climate",
+      "categoryZh": "气候与风向",
+      "categoryEn": "Climate & Airflow",
+      "featured": true,
+      "keywords": [
+        "swing",
+        "horizontal",
+        "ac",
+        "左右扫风",
+        "扫风"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/swingH.svg"
+    },
+    {
+      "name": "windDir",
+      "labelZh": "固定风向",
+      "labelEn": "Fixed Louver Direction",
+      "category": "climate",
+      "categoryZh": "气候与风向",
+      "categoryEn": "Climate & Airflow",
+      "featured": true,
+      "keywords": [
+        "direction",
+        "angle",
+        "louver",
+        "风向",
+        "出风方向"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/windDir.svg"
+    },
+    {
+      "name": "indirectWind",
+      "labelZh": "防直吹",
+      "labelEn": "Indirect Airflow",
+      "category": "climate",
+      "categoryZh": "气候与风向",
+      "categoryEn": "Climate & Airflow",
+      "featured": true,
+      "keywords": [
+        "indirect",
+        "comfort",
+        "avoid",
+        "防直吹",
+        "柔风"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/indirectWind.svg"
+    },
+    {
+      "name": "breezeless",
+      "labelZh": "无风感",
+      "labelEn": "Breezeless Micro-Mist",
+      "category": "climate",
+      "categoryZh": "气候与风向",
+      "categoryEn": "Climate & Airflow",
+      "featured": true,
+      "keywords": [
+        "breezeless",
+        "soft",
+        "mist",
+        "无风感",
+        "柔风"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/breezeless.svg"
+    },
+    {
+      "name": "naturalWind",
+      "labelZh": "自然风",
+      "labelEn": "Natural Breeze",
+      "category": "climate",
+      "categoryZh": "气候与风向",
+      "categoryEn": "Climate & Airflow",
+      "featured": true,
+      "keywords": [
+        "natural",
+        "leaf",
+        "eco",
+        "自然风",
+        "舒适风"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/naturalWind.svg"
+    },
+    {
+      "name": "auxHeat",
+      "labelZh": "电辅热",
+      "labelEn": "Auxiliary PTC Heat",
+      "category": "climate",
+      "categoryZh": "气候与风向",
+      "categoryEn": "Climate & Airflow",
+      "featured": true,
+      "keywords": [
+        "ptc",
+        "coil",
+        "electric",
+        "heat",
+        "电辅热",
+        "辅热"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/auxHeat.svg"
+    },
+    {
+      "name": "eye",
+      "labelZh": "护眼模式",
+      "labelEn": "Eye Care Display",
+      "category": "lighting",
+      "categoryZh": "照明与场景",
+      "categoryEn": "Lighting & Scenes",
+      "featured": false,
+      "keywords": [
+        "eye",
+        "view",
+        "comfort",
+        "护眼",
+        "视效"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/eye.svg"
+    },
+    {
+      "name": "volumeOff",
+      "labelZh": "声音关闭",
+      "labelEn": "Volume Muted",
+      "category": "controls",
+      "categoryZh": "交互与系统",
+      "categoryEn": "Controls & System",
+      "featured": false,
+      "keywords": [
+        "mute",
+        "silent",
+        "audio",
+        "静音",
+        "关声音"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/volumeOff.svg"
+    },
+    {
+      "name": "volume",
+      "labelZh": "提示音量",
+      "labelEn": "Volume Sound",
+      "category": "controls",
+      "categoryZh": "交互与系统",
+      "categoryEn": "Controls & System",
+      "featured": false,
+      "keywords": [
+        "sound",
+        "audio",
+        "beep",
+        "音量",
+        "提示音"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/volume.svg"
+    },
+    {
+      "name": "sparkles",
+      "labelZh": "场景氛围",
+      "labelEn": "Ambient Scene",
+      "category": "lighting",
+      "categoryZh": "照明与场景",
+      "categoryEn": "Lighting & Scenes",
+      "featured": false,
+      "keywords": [
+        "scene",
+        "magic",
+        "auto",
+        "场景",
+        "氛围"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/sparkles.svg"
+    },
+    {
+      "name": "screen",
+      "labelZh": "面板屏显",
+      "labelEn": "Panel Display",
+      "category": "lighting",
+      "categoryZh": "照明与场景",
+      "categoryEn": "Lighting & Scenes",
+      "featured": false,
+      "keywords": [
+        "screen",
+        "display",
+        "led",
+        "屏显",
+        "屏幕"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/screen.svg"
+    },
+    {
+      "name": "refresh",
+      "labelZh": "刷新同步",
+      "labelEn": "Refresh Sync",
+      "category": "controls",
+      "categoryZh": "交互与系统",
+      "categoryEn": "Controls & System",
+      "featured": false,
+      "keywords": [
+        "refresh",
+        "reload",
+        "sync",
+        "刷新",
+        "同步"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/refresh.svg"
+    },
+    {
+      "name": "wifi",
+      "labelZh": "网络连接",
+      "labelEn": "Wi-Fi Signal",
+      "category": "controls",
+      "categoryZh": "交互与系统",
+      "categoryEn": "Controls & System",
+      "featured": false,
+      "keywords": [
+        "wifi",
+        "network",
+        "online",
+        "网络",
+        "信号"
+      ],
+      "viewBox": "0 0 24 24",
+      "strokeWidth": 1.75,
+      "file": "svg/wifi.svg"
+    }
+  ]
+}
