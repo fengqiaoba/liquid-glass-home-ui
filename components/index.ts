@@ -10,6 +10,15 @@ export type { CollapsibleSectionProps, CollapsibleBadge } from "./CollapsibleSec
 export { SheetLayout } from "./SheetLayout";
 export type { SheetLayoutProps } from "./SheetLayout";
 
+export { SegmentedControl } from "./SegmentedControl";
+export type { SegmentedControlProps, SegmentedOption } from "./SegmentedControl";
+
+export { HeroStepper } from "./HeroStepper";
+export type { HeroStepperProps } from "./HeroStepper";
+
+export { AlertBanner } from "./AlertBanner";
+export type { AlertBannerProps } from "./AlertBanner";
+
 export {
   Icon,
   ICON_PATHS,

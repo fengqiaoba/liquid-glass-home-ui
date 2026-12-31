@@ -151,6 +151,18 @@
   --tile-alert-bg:
     var(--l, linear-gradient(155deg, rgba(255, 247, 247, 0.94) 0%, rgba(254, 232, 232, 0.84) 100%))
     var(--d, linear-gradient(155deg, rgba(239, 68, 68, 0.26) 0%, rgba(185, 28, 28, 0.16) 100%));
+  --alert-urgent-bg:
+    var(--l, linear-gradient(135deg, rgba(254, 235, 235, 0.92) 0%, rgba(255, 245, 245, 0.85) 100%))
+    var(--d, linear-gradient(135deg, rgba(153, 27, 27, 0.42) 0%, rgba(127, 29, 29, 0.28) 100%));
+  --alert-urgent-border: var(--l, rgba(217, 45, 32, 0.26)) var(--d, rgba(248, 113, 113, 0.34));
+  --alert-warn-bg:
+    var(--l, linear-gradient(135deg, rgba(255, 246, 219, 0.92) 0%, rgba(255, 250, 235, 0.85) 100%))
+    var(--d, linear-gradient(135deg, rgba(146, 64, 14, 0.40) 0%, rgba(120, 53, 15, 0.26) 100%));
+  --alert-warn-border: var(--l, rgba(217, 119, 6, 0.26)) var(--d, rgba(251, 191, 36, 0.32));
+  --alert-urgent-cta-bg: var(--l, #D92D20) var(--d, rgba(248, 113, 113, 0.24));
+  --alert-urgent-cta-ink: var(--l, #FFFFFF) var(--d, #FECACA);
+  --alert-warn-cta-bg: var(--l, rgba(255, 255, 255, 0.88)) var(--d, rgba(251, 191, 36, 0.20));
+  --alert-warn-cta-ink: var(--l, #B45309) var(--d, #FDE68A);
 
   /* Controls & Feedback Surfaces */
   --switch-off: var(--l, rgba(118, 128, 144, 0.28)) var(--d, rgba(255, 255, 255, 0.18));
